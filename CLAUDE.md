@@ -4,6 +4,16 @@ Context for Claude Code (or any agent) working in this repo. Read `README.md`
 first for the product/architecture; this file is the operational cheat-sheet.
 
 ## Start here (2026-10-17)
+- **Cleanup pass (2026-12-29, local Kiro session)**: removed unreferenced
+  assets from `public/assets/` (`works.zip` 22MB of original work PNGs, the
+  four `*_cover.png` zoom covers, `green_piece_1..4.png`, `bg.png`,
+  `bg_1..4.png` and the unused `bg` fields in `sections`, `halftone.png`,
+  Butler fonts). Copies are kept outside the repo in
+  `~/shiya.the.player_asset_backup/` on her Mac. PhotoGrid now loads 800px WebP
+  thumbnails from `photography/thumbs/` (Lightbox keeps the 2400px JPEG);
+  new photos need a thumbnail (command in README). `vite.config.js` splits
+  vendor chunks; keep the `vite/preload-helper` rule or three.js gets preloaded
+  on first paint. README rewritten for the Afterglow skin.
 - **Fixed frame + star glow (2026-10-18, pushed to the default branch at the
   user's request after Artifact previews)**: `Frame` now lives in `App.jsx` as a
   `fixed inset-0 z-40` overlay so the double rule + corner flourishes stay put

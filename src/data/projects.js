@@ -1,8 +1,7 @@
 // Content model for Shiya the Player.
 //   works    — the portfolio pieces (also the random "Gachapon" pool)
-//   sections — what each green shard on the map opens (works / about /
-//              contact / manifesto), each with a consistent background and a
-//              zoom-transition cover image
+//   sections — what each nav plate on the map opens (works / about /
+//              contact / manifesto)
 //   shards   — shard positions on the 1440x900 map, mapped to a section
 //   stars    — black-asterisk Gachapon node positions
 
@@ -60,7 +59,6 @@ export const sections = {
     key: 'works',
     nav: 'works',
     kind: 'works',
-    bg: '/assets/bg_1.png',
     title: 'works',
     blurb: 'A small playground of immersive pieces — read them slowly.',
   },
@@ -68,7 +66,6 @@ export const sections = {
     key: 'about',
     nav: 'about',
     kind: 'text',
-    bg: '/assets/bg_2.png',
     title: 'about',
     body: [
       'Shiya the Player — a visual creator working across 3D, motion, and AI-assisted image-making, turning short pieces into small worlds you can step into.',
@@ -86,7 +83,6 @@ export const sections = {
     key: 'contact',
     nav: 'contact',
     kind: 'text',
-    bg: '/assets/bg_3.png',
     title: 'contact',
     body: [
       'Let’s build something impossible together — installations, rides, and playgrounds for strangers to leave light for one another.',
@@ -109,7 +105,6 @@ export const sections = {
     key: 'manifesto',
     nav: 'manifesto',
     kind: 'text',
-    bg: '/assets/bg_4.png',
     title: 'manifesto',
     body: [
       'The purest emotion, the most forward-looking image — that’s the whole ambition. Let’s have fun together: explore every form art can take, and the strange, infinite shapes a life can take too. Just make some interesting stuff.',
