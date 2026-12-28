@@ -130,9 +130,12 @@ export default function ProjectModal({ project, onClose }) {
                 <div className="mt-6 flex flex-col gap-5 font-body font-light text-[15px] leading-relaxed text-ink/80 md:text-[17px]">
                   {cs.body.map((para, i) => {
                     if (typeof para === 'string') return <p key={i}>{para}</p>
+                    if (para.quote || para.list || para.timeline || para.architecture) {
+                      return <RichBlock key={i} block={para} title={project.title} />
+                    }
                     if (para.images) {
                       return (
-                        <div key={i} className="grid grid-cols-2 gap-4">
+                        <div key={i} className={`grid gap-4 ${para.images.length === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-2'}`}>
                           {para.images.map((src, j) => (
                             <DeepDiveImage
                               key={src}
@@ -198,6 +201,95 @@ export default function ProjectModal({ project, onClose }) {
   )
 }
 
+/** Extra body block types for long-form case studies (used by aurora):
+ *   { heading, quote: [lines], note? }   statement lines, set as pull quotes
+ *   { heading, list: [strings], text? }  short facts / references
+ *   { heading, architecture: { nodes, caption } }  the SVG pipeline
+ *   { heading, timeline: [{ v, date, title, chose, dropped?, learned? }] } */
+function RichBlock({ block, title }) {
+  const label = block.heading && (
+    <p className="font-body text-[11px] uppercase tracking-[0.3em] text-white">{block.heading}</p>
+  )
+  if (block.quote) {
+    return (
+      <div className="flex flex-col gap-3">
+        {label}
+        {block.quote.map((line) => (
+          <blockquote key={line} className="border-l border-white/50 pl-4 font-display text-[18px] italic leading-relaxed text-ink md:text-[21px]">
+            {line}
+          </blockquote>
+        ))}
+        {block.note && <p className="text-[13px] text-ink/55">{block.note}</p>}
+      </div>
+    )
+  }
+  if (block.list) {
+    return (
+      <div className="flex flex-col gap-3">
+        {label}
+        {block.text && <p>{block.text}</p>}
+        <ul className="flex flex-col gap-2">
+          {block.list.map((item) => (
+            <li key={item} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-white/60">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+  if (block.architecture) {
+    return (
+      <div className="flex flex-col gap-3">
+        {label}
+        {/* HTML chips instead of the fixed-width SVG: labels stay readable
+            at body size and wrap on narrow screens */}
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-3 border border-white/25 bg-white/5 p-4 md:p-6">
+          {block.architecture.nodes.map((node, j) => (
+            <span key={node} className="flex items-center gap-2">
+              <span className="border border-white/40 px-3 py-1.5 font-body text-[13px] uppercase tracking-[0.12em] text-ink/85">
+                {node}
+              </span>
+              {j < block.architecture.nodes.length - 1 && <span className="text-ink/60" aria-hidden>→</span>}
+            </span>
+          ))}
+        </div>
+        {block.architecture.caption && (
+          <p className="text-[13px] leading-relaxed text-ink/60">{block.architecture.caption}</p>
+        )}
+      </div>
+    )
+  }
+  return (
+    <div className="flex flex-col gap-3" aria-label={`${title} iterations`}>
+      {label}
+      <ol className="flex flex-col">
+        {block.timeline.map((step) => (
+          <li key={step.v} className="relative border-l border-white/30 pb-6 pl-6 last:pb-0">
+            <span className="absolute -left-[4.5px] top-[0.55em] h-2 w-2 rounded-full bg-white" aria-hidden />
+            <p className="font-body text-[11px] uppercase tracking-[0.25em] text-ink/55">
+              {step.v} · {step.date}
+            </p>
+            <p className="mt-1 font-display text-[19px] italic text-ink md:text-[21px]">{step.title}</p>
+            <p className="mt-2">{step.chose}</p>
+            {step.dropped && (
+              <p className="mt-2 text-ink/60">
+                <span className="text-[11px] uppercase tracking-[0.2em] text-ink/45">dropped — </span>
+                {step.dropped}
+              </p>
+            )}
+            {step.learned && (
+              <p className="mt-2 text-ink/90">
+                <span className="text-[11px] uppercase tracking-[0.2em] text-white">learned — </span>
+                {step.learned}
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
 function Section({ label, children }) {
   return (
     <section className="mt-9 border-t border-white/20 pt-7">

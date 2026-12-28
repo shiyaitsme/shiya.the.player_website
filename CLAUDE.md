@@ -4,6 +4,15 @@ Context for Claude Code (or any agent) working in this repo. Read `README.md`
 first for the product/architecture; this file is the operational cheat-sheet.
 
 ## Start here (2026-10-17)
+- **Aurora added as work 00 (2026-12-29)**: her main grad-portfolio piece
+  (Notion 026), `src/data/works/00-aurora.js`, `category: 'realtime-generative'`,
+  every other work renumbered +1. Its deep-dive uses new `caseStudy.body` block
+  types in `ProjectModal.jsx` (`quote`, `list`, `architecture` as HTML chips,
+  `timeline`). Content sources: versions from poketto
+  `docs/aurora-art-iterations.md`, concept/statement/thinking from Notion 026;
+  update those first, then mirror here (ideas are not versions). Screenshots
+  were taken headless (SwiftShader) from the live poketto pages with the UI
+  hidden. The English statement lines are translated from her Chinese drafts.
 - **Six works added (2026-12-29)**: `00-ballet-in-a-furnace`, `01-burning`,
   `02-two-selves`, `03-triton-walking`, `04-ruined-basin`,
   `05-sunset-dandelion` (newest first, ordered by IG reel id); every older
