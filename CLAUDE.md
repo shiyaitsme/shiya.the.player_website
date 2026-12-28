@@ -4,6 +4,9 @@ Context for Claude Code (or any agent) working in this repo. Read `README.md`
 first for the product/architecture; this file is the operational cheat-sheet.
 
 ## Start here (2026-10-17)
+- **No blue frames (2026-12-29)**: she disliked the blue outlines; every frame,
+  rule, plate edge, image frame and timeline line is black. Blue stays only on
+  `==keywords==`.
 - **Background texture (2026-12-29)**: she tried her two textures from
   `~/Downloads` (letsrevolve.jpg ink-splash outlines, glowscape.jpg dot grid).
   Dot grid was "too ordinary"; she picked letsrevolve, black, 15% opacity over

@@ -10,7 +10,7 @@
   --my2: 0;
 }
 /* Day: functional, after her "Mindless Consumption, October 2025" reference —
-   white ground, black monospace, acid highlighter, blue outlines.
+   white ground, black monospace, acid highlighter; blue only for keywords.
    Colours sampled from the reference image. */
 :root {
   --night: 255 255 255;
@@ -23,7 +23,7 @@
   --hl: 214 231 48;
   --blue: 81 114 190;
   --title: 95 125 0;
-  --frame: 81 114 190;
+  --frame: 0 0 0;
 }
 .grain,
 .rings,
@@ -55,10 +55,10 @@ body,
 }
 .frame-rule,
 .theme-blue-border {
-  border-color: rgb(var(--blue)) !important;
+  border-color: rgb(var(--line)) !important;
 }
 .theme-blue-bg {
-  background: rgb(var(--blue)) !important;
+  background: rgb(var(--line)) !important;
 }
 .chip-selected,
 .link-pill-fill {
@@ -333,7 +333,7 @@ body {
 
 
 /* keywords marked ==like this== in the data (see RichText.jsx):
-   brighter ink at night, blue in the day theme */
+   shown in blue (the only blue on the site) */
 .theme-key {
   color: rgb(var(--ink));
 }
@@ -349,10 +349,10 @@ img.invert {
 img[src$='lines.svg'] {
   filter: invert(1);
 }
-/* nav plates become white cards with a blue rule and a soft black ghost */
+/* nav plates: white cards with a black rule and a soft black ghost */
 .plate-ground {
   background: #fff;
-  box-shadow: 0 0 0 1px rgb(var(--blue));
+  box-shadow: 0 0 0 1px rgb(var(--line));
 }
 .plate-ghost {
   opacity: 0.75;
