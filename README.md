@@ -115,6 +115,7 @@ Works page opens `ProjectModal`. The highlighter is hand-rolled (no
 | `green glass butterfly 3d model/` | FBX + basecolor texture for the butterfly |
 | `lines.svg` | desktop connector lines (generated from a Figma export, see below) |
 | `star.svg`, `logo_s.svg` | map star / logo |
+| `bg/letsrevolve.png` | site background texture (transparent PNG) |
 ### Making photo thumbnails
 ```bash
 cd public/assets/photography
@@ -136,6 +137,9 @@ ground, black `IBM Plex Mono` everywhere (Nanum Gothic Coding for Hangul),
 titles in green `rgb(95 125 0)`, highlighter `rgb(214 231 48)` on the selected
 filter chip and link pills, blue `rgb(81 114 190)` for frame rules, image
 frames, the timeline and keywords. The home photo flight keeps a black band.
+- **Background:** `public/assets/bg/letsrevolve.png`, ink-splash outlines
+  with the white removed, drawn black at 15% (`.bg-texture` in `index.css`)
+  behind the home map and content pages. The deep-dive panel stays solid white.
 - Colours are CSS variables in `src/index.css` `:root`; Tailwind's `ink`,
   `night` (the ground) and `white` (the line/contrast colour, black here) read
   them. Use these rather than hex.

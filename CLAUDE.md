@@ -4,6 +4,11 @@ Context for Claude Code (or any agent) working in this repo. Read `README.md`
 first for the product/architecture; this file is the operational cheat-sheet.
 
 ## Start here (2026-10-17)
+- **Background texture (2026-12-29)**: she tried her two textures from
+  `~/Downloads` (letsrevolve.jpg ink-splash outlines, glowscape.jpg dot grid).
+  Dot grid was "too ordinary"; she picked letsrevolve, black, 15% opacity over
+  10% and blue variants. White was keyed out with PIL (darkness → alpha) so
+  the ground stays pure white. Deep-dive panel kept texture-free on purpose.
 - **Night theme removed, day is the only theme (2026-12-29)**: she said a
   kept night mode would have to match day, so drop it. Toggle and the
   Pinyon/Cormorant fonts are gone; the history below explains the day look.
