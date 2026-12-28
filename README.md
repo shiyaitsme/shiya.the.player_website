@@ -90,6 +90,18 @@ Each work can carry a `caseStudy` block (`goal`, `architecture:{nodes[],caption}
 `code:{language,snippet}`, `analysis:[]`). A **project deep-dive** button on the
 Works page opens `ProjectModal`. The highlighter is hand-rolled (no
 `react-syntax-highlighter`) to keep the bundle small.
+
+**Export.** Two buttons next to the modal's close button, logic in
+`src/lib/exportDeepDive.js`:
+- **↓ pdf** clones the open panel into `#dd-print-root` on `<body>` and calls
+  `window.print()` (choose "Save as PDF"; default filename
+  `deep-dive-NN-<id>`). Print styles: `html.print-deepdive` in `index.css`.
+  The clone is needed because printing the panel in place gets clipped by the
+  page wrappers (header and images were cut off, pages repeated).
+- **↓ md** downloads a Markdown file (`==keyword==` → `**bold**`, images as
+  absolute URLs), handy for pasting into Notion.
+New `caseStudy.body` block types must be added to `deepDiveToMarkdown` too.
+Deep-dive text uses `text-wrap: pretty` so a lone word doesn't hang on the last line.
 ---
 ## Editing content
 - **Add a work:** add one file `src/data/works/NN-slug.js` exporting

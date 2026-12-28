@@ -4,6 +4,13 @@ Context for Claude Code (or any agent) working in this repo. Read `README.md`
 first for the product/architecture; this file is the operational cheat-sheet.
 
 ## Start here (2026-10-17)
+- **Deep-dive export (2026-12-29)**: she asked for one-click export; the
+  modal has **↓ pdf** and **↓ md** buttons (README "Project deep-dive modal").
+  The first PDF version printed the panel in place and lost the header and
+  images; it now prints a clone on `<body>`. Checked headless with CDP
+  `Page.printToPDF` + `pdftotext`/`pdfimages` (poppler is installed). If she
+  reports `$65^{\circ}N$`-style LaTeX in a PDF, it comes from her PDF reader/AI
+  converter, not the site (the data has no `$`).
 - **Aurora deep-dive synced to poketto v10 (2026-12-29)**: timeline now runs
   to v9.1 (window retuned against astronaut photos, NASA Black Marble cities)
   and v10 (five views: plane window + NACA wing, wide matte station window,
