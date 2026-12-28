@@ -378,6 +378,8 @@ img[src$='lines.svg'] {
 /* Deep-dive PDF export (src/lib/exportDeepDive.js): a clone of the open
    ProjectModal panel is put in #dd-print-root on <body>; print only that. */
 #dd-print-root { display: none; }
+/* avoid one-word last lines (e.g. a lone "true." under a highlight) */
+[data-dd-panel] p, [data-dd-panel] li, [data-dd-panel] blockquote { text-wrap: pretty; }
 @media print {
   html.print-deepdive, html.print-deepdive body { height: auto !important; overflow: visible !important; background: #fff; }
   html.print-deepdive body > *:not(#dd-print-root) { display: none !important; }
