@@ -7,7 +7,7 @@ first for the product/architecture; this file is the operational cheat-sheet.
 - **Six works added (2026-12-29)**: `00-ballet-in-a-furnace`, `01-burning`,
   `02-two-selves`, `03-triton-walking`, `04-ruined-basin`,
   `05-sunset-dandelion` (newest first, ordered by IG reel id); every older
-  file renumbered +6. All `category: 'ai-art'` pending her confirmation.
+  file renumbered +6. All `category: 'ai-art'` (she confirmed).
   Covers come in via the git-ignored `inbox/` folder; processed originals go
   to `~/shiya.the.player_asset_backup/inbox-processed/`. Each work is mirrored
   in her Notion "✴️ 作品集：PROJECT ARCHIVE" database as `W##` rows with
