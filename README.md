@@ -1,6 +1,6 @@
 # Shiya the Player — Digital Playground (桃花源)
 An interactive multimedia portfolio that behaves like an immersive installation:
-a night-black "treasure map" you explore. Built with **React + Vite +
+a white, functional "treasure map" you explore. Built with **React + Vite +
 Tailwind + GSAP + Framer Motion**, with **React Three Fiber** for the 3D scenes.
 The current look is a functional white/mono design (see "Design system").
 ```bash
@@ -15,7 +15,7 @@ npm run preview
 - **Home = the map.** A fixed **1440×900 "stage"** (scaled to cover any screen)
   holds the spiral logo, a transparent 3D **carousel** hub, white **connector
   lines**, scattered `*` **star** nodes, and **4 nav plates** (opaque cards
-  with script labels: `contact · works · about · manifesto`).
+  with mono labels: `contact · works · about · manifesto`).
 - **Click a plate** → opens that section page.
 - **Click a `*` star** → "Gachapon": a random **work** opens (photography is
   excluded from the pool).
@@ -35,7 +35,7 @@ npm run preview
 public/assets/            ← all art (see "Assets" below)
 src/
 ├─ App.jsx                ← composition + view state machine
-├─ index.css              ← background, grain, frame, .stage, .nav-label, .link-pill
+├─ index.css              ← theme colours, background texture, .stage, .nav-label, .link-pill
 ├─ data/
 │  ├─ projects.js         ← sections, categories, plate/star positions, works loader
 │  └─ works/NN-slug.js    ← ★ one file per work; the NN prefix is the display order
@@ -45,15 +45,15 @@ src/
 │  ├─ useIsMobile.js      ← matchMedia(max-width:767px), live-updating
 │  └─ useMobileLines.js   ← computes the mobile connector lines from live positions
 └─ components/
-   ├─ Background.jsx       ← night base + rings + grain (hosts the SVG grain filter)
-   ├─ Frame.jsx            ← fixed double rule + corner flourishes
+   ├─ Background.jsx       ← white ground + letsrevolve texture layer
+   ├─ Frame.jsx            ← fixed blue double rule
    ├─ MapLines.jsx         ← renders /assets/lines.svg (desktop lines)
    ├─ HeroCarousel.jsx     ← carousel_hero_v2.webm, GSAP 3D tilt, `mobile` prop;
    │                          iOS/Safari fall back to carousel_hero_v2_mobile.webp,
    │                          then to the still poster PNG
    ├─ ShardGrid.jsx        ← desktop: the 4 nav plates at Figma coords
    ├─ NavPlate.jsx         ← one nav plate card (shared by desktop + mobile)
-   ├─ NavLabel.jsx         ← the script nav word (shared by desktop + mobile)
+   ├─ NavLabel.jsx         ← the nav word (shared by desktop + mobile)
    ├─ StarField.jsx        ← desktop: `*` Gachapon nodes (glow on hover)
    ├─ MobileMap.jsx        ← phone-width home map
    ├─ ScrollGallery.jsx    ← home scroll section; lazy-loads ScrollGalleryScene.jsx (3D)
@@ -141,7 +141,7 @@ frames, the timeline and keywords. The home photo flight keeps a black band.
   with the white removed, drawn black at 15% (`.bg-texture` in `index.css`)
   behind the home map and content pages. The deep-dive panel stays solid white.
 - Colours are CSS variables in `src/index.css` `:root`; Tailwind's `ink`,
-  `night` (the ground) and `white` (the line/contrast colour, black here) read
+  `night` (the ground, white here) and `white` (the line colour, black here) read
   them. Use these rather than hex.
 - **Keywords:** wrap a phrase in `==…==` in any work's copy; `RichText.jsx`
   renders it blue. Use sparingly, about one or two per paragraph.
