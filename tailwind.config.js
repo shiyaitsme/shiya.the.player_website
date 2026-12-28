@@ -5,8 +5,11 @@ export default {
     extend: {
       colors: {
         // "Afterglow" night palette: near-black ground, cool-white ink
-        night: '#060606',
-        ink: '#f4f3ff',
+        // values live in index.css (:root = night, [data-theme='paper'] = day)
+        night: 'rgb(var(--night) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        // "white" is the line/contrast colour: white at night, ink on paper
+        white: 'rgb(var(--line) / <alpha-value>)',
       },
       fontFamily: {
         // Pinyon Script = formal calligraphic display (titles, nav words)

@@ -29,17 +29,17 @@ function Corner({ pos, size }) {
     <svg
       viewBox="0 0 220 220"
       fill="none"
-      stroke="#ffffff"
+      stroke="currentColor"
       strokeWidth="1.6"
       strokeLinecap="round"
       aria-hidden="true"
-      className="absolute h-auto"
+      className="absolute h-auto text-white"
       style={{ width: size, transform: flip, ...place }}
     >
       {CORNER_PATHS.map((d) => (
         <path key={d} d={d} />
       ))}
-      <circle cx="204" cy="20" r="2.4" fill="#ffffff" />
+      <circle cx="204" cy="20" r="2.4" fill="currentColor" />
     </svg>
   )
 }

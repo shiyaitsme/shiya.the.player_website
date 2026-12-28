@@ -52,7 +52,7 @@ export default function ProjectModal({ project, onClose }) {
     >
       {/* dark blurred scrim (click to close) */}
       <div
-        className="fixed inset-0 bg-[#060606]/80 backdrop-blur-md"
+        className="fixed inset-0 bg-night/80 backdrop-blur-md"
         onClick={onClose}
         aria-hidden
       />
@@ -62,7 +62,7 @@ export default function ProjectModal({ project, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label={`${project.title} case study`}
-        className="relative w-full max-w-3xl overflow-hidden lg:max-w-5xl border border-white/85 bg-[#090909]"
+        className="relative w-full max-w-3xl overflow-hidden lg:max-w-5xl border border-white/85 bg-night"
         initial={{ opacity: 0, scale: 0.965, y: 26 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.985, y: 16 }}

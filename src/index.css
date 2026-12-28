@@ -8,6 +8,30 @@
   --my: 0;
   --mx2: 0;
   --my2: 0;
+  /* theme colours (space-separated RGB so Tailwind can add alpha) */
+  --night: 6 6 6;
+  --ink: 244 243 255;
+  --line: 255 255 255;
+  --ground-1: 46 46 46;
+  --ground-2: 18 18 18;
+  --page-1: 38 38 38;
+  --page-2: 16 16 16;
+}
+/* Day: the old-paper white of the v2 portfolio PDF (sampled 223 220 211)
+   with warm near-black ink */
+[data-theme='paper'] {
+  --night: 223 220 211;
+  --ink: 22 20 18;
+  --line: 22 20 18;
+  --ground-1: 236 233 225;
+  --ground-2: 228 225 216;
+  --page-1: 234 231 222;
+  --page-2: 226 223 213;
+}
+[data-theme='paper'] .grain {
+  /* the specks are white; invert them to dark fibres on paper */
+  filter: invert(1);
+  opacity: 0.1;
 }
 
 html,
@@ -23,7 +47,7 @@ body {
   font-size-adjust: 0.46;
   font-weight: 500;
   overflow-x: hidden;
-  background: #060606;
+  background: rgb(var(--night));
   cursor: default;
 }
 
@@ -34,14 +58,14 @@ body {
   position: fixed;
   inset: -14%;
   z-index: 0;
-  background: radial-gradient(ellipse at 50% 38%, #2e2e2e 0%, #121212 48%, #060606 100%);
+  background: radial-gradient(ellipse at 50% 38%, rgb(var(--ground-1)) 0%, rgb(var(--ground-2)) 48%, rgb(var(--night)) 100%);
   transform: translate3d(calc(var(--mx) * 1px), calc(var(--my) * 1px), 0) scale(1.08);
   transition: transform 0.25s ease-out;
   will-change: transform;
 }
 /* page-level ground for the full-screen content pages (no parallax) */
 .night-page {
-  background: radial-gradient(ellipse at 50% 30%, #262626 0%, #101010 50%, #060606 100%);
+  background: radial-gradient(ellipse at 50% 30%, rgb(var(--page-1)) 0%, rgb(var(--page-2)) 50%, rgb(var(--night)) 100%);
 }
 
 /* ------------------------------------------------------------------ *
@@ -54,7 +78,7 @@ body {
   pointer-events: none;
   background: repeating-radial-gradient(
     circle at 50% 42%,
-    rgba(255, 255, 255, 0.07) 0 1px,
+    rgb(var(--line) / 0.07) 0 1px,
     transparent 1px 8px
   );
   transform: translate3d(calc(var(--mx2) * 1px), calc(var(--my2) * 1px), 0);
@@ -98,7 +122,7 @@ body {
  * ------------------------------------------------------------------ */
 .nav-label {
   font-family: 'Pinyon Script', 'Nanum Brush Script', cursive;
-  color: #ffffff;
+  color: rgb(var(--line));
   font-size: clamp(36px, 3.4vw, 54px);
   line-height: 1.1;
   letter-spacing: 0.01em;
@@ -123,13 +147,13 @@ body {
   gap: 0.5em;
   overflow: hidden;
   border-radius: 0;
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid rgb(var(--line) / 0.85);
   padding: 0.55em 1.3em;
   font-family: 'Cormorant Garamond', 'Nanum Myeongjo', Georgia, serif;
   font-size: clamp(11px, 0.85vw, 13px);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: rgb(var(--line));
   text-decoration: none;
   /* same duration/easing as .link-pill-fill's clip-path below — they must
      move in lockstep, or there's a window where the fill is still mostly
@@ -159,7 +183,7 @@ body {
 }
 .link-pill:not(.link-pill-mobile):hover {
   border-color: #c9ffbf;
-  color: #060606;
+  color: #161412;
 }
 /* mobile: tap toggles a plain bottom-up wipe — no var() inside the shape
    function, so it can't hit the WebKit parsing issue above. */
@@ -171,7 +195,7 @@ body {
 }
 .link-pill-mobile.is-filled {
   border-color: #c9ffbf;
-  color: #060606;
+  color: #161412;
 }
 .link-pill-label {
   position: relative;
@@ -239,11 +263,14 @@ body {
 .star-asterisk img {
   filter: invert(1);
 }
+[data-theme='paper'] .star-asterisk img {
+  filter: none;
+}
 .star-asterisk {
   font-family: 'Cormorant Garamond', 'Nanum Myeongjo', Georgia, serif;
-  color: #ffffff;
   line-height: 0;
   user-select: none;
+  color: rgb(var(--line));
 }
 
 /* the 1440x900 art-directed stage, scaled to fit any viewport */

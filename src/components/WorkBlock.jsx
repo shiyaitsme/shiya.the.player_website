@@ -154,7 +154,7 @@ export default function WorkBlock({ work, index = 0, single = false, onOpenCase 
             ref={mediaRef}
             onMouseMove={onTilt}
             onMouseLeave={resetTilt}
-            className="relative overflow-hidden shadow-[0_0_0_6px_#060606,0_0_0_7px_rgba(255,255,255,0.85),0_0_0_12px_#060606,0_0_0_13px_rgba(255,255,255,0.35)] transition-transform duration-200 ease-out will-change-transform"
+            className="relative overflow-hidden shadow-[0_0_0_6px_rgb(var(--night)),0_0_0_7px_rgb(var(--line)/0.85),0_0_0_12px_rgb(var(--night)),0_0_0_13px_rgb(var(--line)/0.35)] transition-transform duration-200 ease-out will-change-transform"
             // Only forced to a fixed box when there's no real media to show its
             // own aspect ratio — every other work keeps its native proportions
             // (a portrait piece stays portrait, a wide one stays wide) instead
@@ -196,7 +196,7 @@ export default function WorkBlock({ work, index = 0, single = false, onOpenCase 
             {!work.video && links.length > 0 && imgOk && (
               <span className="pointer-events-none absolute inset-0 grid place-items-center">
                 <span className="grid h-14 w-14 place-items-center rounded-full bg-black/10 backdrop-blur-sm transition-transform duration-200 group-hover:scale-110 md:h-16 md:w-16">
-                  <span className="ml-1 border-y-[10px] border-l-[16px] border-y-transparent border-l-white md:border-y-[12px] md:border-l-[19px]" />
+                  <span className="ml-1 border-y-[10px] border-l-[16px] border-y-transparent border-l-[#ffffff] md:border-y-[12px] md:border-l-[19px]" />
                 </span>
               </span>
             )}
