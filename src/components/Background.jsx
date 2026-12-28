@@ -22,6 +22,7 @@ export default function Background() {
         </defs>
       </svg>
       <div className="night-base" aria-hidden="true" />
+      <div className="bg-texture" aria-hidden="true" />
       <div className="rings" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
     </>

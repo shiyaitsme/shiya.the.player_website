@@ -361,3 +361,15 @@ img[src$='lines.svg'] {
 .gallery-band {
   background: #000;
 }
+
+/* PREVIEW ONLY: background texture, chosen with ?bg=<file>&op=<0..1> */
+.bg-texture {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: var(--bg-image, none);
+  background-size: cover;
+  background-position: center;
+  opacity: var(--bg-opacity, 1);
+}

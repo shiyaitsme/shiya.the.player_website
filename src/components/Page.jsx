@@ -64,6 +64,7 @@ export default function Page({ view, onClose }) {
     >
       {/* fixed night ground + frame */}
       <div className="night-page pointer-events-none fixed inset-0" />
+      <div className="bg-texture" aria-hidden="true" />
       <div className="rings" />
       <div className="grain" />
       <div className="pointer-events-none fixed inset-0 z-[5]">
