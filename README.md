@@ -2,9 +2,7 @@
 An interactive multimedia portfolio that behaves like an immersive installation:
 a night-black "treasure map" you explore. Built with **React + Vite +
 Tailwind + GSAP + Framer Motion**, with **React Three Fiber** for the 3D scenes.
-The current look is the "Afterglow" skin: black ground, film grain, a fixed
-double-hairline frame with scrolled corners, Pinyon Script titles over
-Cormorant Garamond body text.
+The current look is a functional white/mono design (see "Design system").
 ```bash
 npm install
 npm run dev      # http://localhost:5173
@@ -133,28 +131,18 @@ The Figma lines were lime (`#b6ff00`); the committed `lines.svg` is recolored
 white, so recolor again after regenerating.
 ---
 ## Design system
-Two themes share one layout. Colours are CSS variables in `src/index.css`
-(`:root` = night, `[data-theme='day']` = day); Tailwind's `ink`, `night` and
-`white` read them, so `text-ink`, `bg-night`, `border-white/50` all flip.
-- **Night (default "Afterglow"):** black ground, film grain, rings, double
-  hairline frame with scrolled corners. Type: `Pinyon Script` (`font-script`:
-  titles, nav words) · `Cormorant Garamond` (`font-body` / `font-serif` /
-  `font-display`); Hangul falls back to Nanum Myeongjo / Nanum Brush Script.
-- **Day (functional):** after her "Mindless Consumption, October 2025"
-  reference. White ground, black `IBM Plex Mono` for everything, titles in
-  green `rgb(95 125 0)`, highlighter `rgb(214 231 48)` on the selected chip and
-  link pills, blue `rgb(81 114 190)` for frame rules, image frames, the
-  timeline and keywords. No grain, rings or corner flourishes. The home photo
-  flight keeps a black band.
-- **Switching:** `ThemeToggle.jsx`, fixed top-right. An inline script in
-  `index.html` sets `data-theme` before paint: saved choice (localStorage
-  `theme`) wins, otherwise the system light/dark setting, followed live until
-  the visitor picks one. `?theme=day|night` overrides for testing/screenshots.
-- **Keywords:** wrap a phrase in `==…==` in any work's copy (body, deep-dive
-  text, lists, timeline). `RichText.jsx` renders it blue by day, full-bright
-  ink at night.
-- **Accent rule:** pale green `#c9ffbf` (night) / highlighter (day) only on
-  the selected filter chip and `.link-pill`; she rejected a full green recolor.
+One theme, after her "Mindless Consumption, October 2025" reference: white
+ground, black `IBM Plex Mono` everywhere (Nanum Gothic Coding for Hangul),
+titles in green `rgb(95 125 0)`, highlighter `rgb(214 231 48)` on the selected
+filter chip and link pills, blue `rgb(81 114 190)` for frame rules, image
+frames, the timeline and keywords. The home photo flight keeps a black band.
+- Colours are CSS variables in `src/index.css` `:root`; Tailwind's `ink`,
+  `night` (the ground) and `white` (the line/contrast colour, black here) read
+  them. Use these rather than hex.
+- **Keywords:** wrap a phrase in `==…==` in any work's copy; `RichText.jsx`
+  renders it blue. Use sparingly, about one or two per paragraph.
+- Font class names (`font-script`, `font-body`…) are kept from the old
+  "Afterglow" night design but all map to the mono now.
 - **Coordinates** in `ShardGrid` / `StarField` / `projects.js` are in the
   **1440×900 Figma space**; the `.stage` scales them to the viewport.
 - Honors `prefers-reduced-motion`.

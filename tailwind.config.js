@@ -5,21 +5,18 @@ export default {
     extend: {
       colors: {
         // "Afterglow" night palette: near-black ground, cool-white ink
-        // values live in index.css (:root = night, [data-theme='paper'] = day)
+        // values live in index.css :root
         night: 'rgb(var(--night) / <alpha-value>)',
         ink: 'rgb(var(--ink) / <alpha-value>)',
         // "white" is the line/contrast colour: white at night, ink on paper
         white: 'rgb(var(--line) / <alpha-value>)',
       },
       fontFamily: {
-        // Pinyon Script = formal calligraphic display (titles, nav words)
-        script: ['"Pinyon Script"', '"Nanum Brush Script"', 'cursive'],
-        // Cormorant Garamond italic = small numerals / index marks
-        display: ['"Cormorant Garamond"', '"Nanum Myeongjo"', 'Georgia', 'serif'],
-        // Cormorant Garamond = characterful serif body copy (serif kept as an alias so
-        // existing `font-serif` paragraph classes pick up the same face)
-        serif: ['"Cormorant Garamond"', '"Nanum Myeongjo"', 'Georgia', 'serif'],
-        body: ['"Cormorant Garamond"', '"Nanum Myeongjo"', 'Georgia', 'serif'],
+        // one face everywhere; the old names are kept so existing classes work
+        script: ['"IBM Plex Mono"', '"Nanum Gothic Coding"', 'ui-monospace', 'monospace'],
+        display: ['"IBM Plex Mono"', '"Nanum Gothic Coding"', 'ui-monospace', 'monospace'],
+        serif: ['"IBM Plex Mono"', '"Nanum Gothic Coding"', 'ui-monospace', 'monospace'],
+        body: ['"IBM Plex Mono"', '"Nanum Gothic Coding"', 'ui-monospace', 'monospace'],
       },
       keyframes: {
         floaty: {

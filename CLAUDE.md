@@ -4,7 +4,10 @@ Context for Claude Code (or any agent) working in this repo. Read `README.md`
 first for the product/architecture; this file is the operational cheat-sheet.
 
 ## Start here (2026-10-17)
-- **Day / night themes (2026-12-29)**: she asked for a light mode. A warm
+- **Night theme removed, day is the only theme (2026-12-29)**: she said a
+  kept night mode would have to match day, so drop it. Toggle and the
+  Pinyon/Cormorant fonts are gone; the history below explains the day look.
+- **Day / night themes (2026-12-29, superseded above)**: she asked for a light mode. A warm
   "old paper" version (from the v2 PDF) was rejected as too literary
   ("太文艺"); the shipped day theme follows her reference image
   `~/Downloads/October, 2025.jpeg` (white, black mono, highlighter, blue

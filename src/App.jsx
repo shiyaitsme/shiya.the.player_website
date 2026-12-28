@@ -13,7 +13,6 @@ import Page from './components/Page'
 import ScrollGallery from './components/ScrollGallery'
 import Frame from './components/Frame'
 import HomeFooter from './components/HomeFooter'
-import ThemeToggle from './components/ThemeToggle'
 import { sections } from './data/projects'
 
 /**
@@ -46,8 +45,6 @@ export default function App() {
 
       {/* engraved double-rule frame + corner flourishes: pinned to the viewport
           so it stays put while the content (map, gallery, footer) scrolls under it */}
-      <ThemeToggle />
-
       <div className="pointer-events-none fixed inset-0 z-40" aria-hidden="true">
         <Frame corner={isMobile ? 'clamp(56px, 18vw, 96px)' : undefined} />
       </div>

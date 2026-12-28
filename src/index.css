@@ -8,20 +8,11 @@
   --my: 0;
   --mx2: 0;
   --my2: 0;
-  /* theme colours (space-separated RGB so Tailwind can add alpha) */
-  --night: 6 6 6;
-  --ink: 244 243 255;
-  --line: 255 255 255;
-  --frame: 255 255 255;
-  --ground-1: 46 46 46;
-  --ground-2: 18 18 18;
-  --page-1: 38 38 38;
-  --page-2: 16 16 16;
 }
 /* Day: functional, after her "Mindless Consumption, October 2025" reference —
    white ground, black monospace, acid highlighter, blue outlines.
    Colours sampled from the reference image. */
-[data-theme='day'] {
+:root {
   --night: 255 255 255;
   --ink: 0 0 0;
   --line: 0 0 0;
@@ -34,48 +25,48 @@
   --title: 95 125 0;
   --frame: 81 114 190;
 }
-[data-theme='day'] .grain,
-[data-theme='day'] .rings,
-[data-theme='day'] .frame-corner {
+.grain,
+.rings,
+.frame-corner {
   display: none;
 }
-[data-theme='day'] body,
-[data-theme='day'] .font-body,
-[data-theme='day'] .font-serif,
-[data-theme='day'] .font-display,
-[data-theme='day'] .font-script,
-[data-theme='day'] .nav-label,
-[data-theme='day'] .link-pill {
+body,
+.font-body,
+.font-serif,
+.font-display,
+.font-script,
+.nav-label,
+.link-pill {
   font-family: 'IBM Plex Mono', 'Nanum Gothic Coding', ui-monospace, monospace;
   font-style: normal;
 }
 /* titles: the body mono at normal weight and case, in a green darkened
    from the highlighter so it reads on white (contrast about 5:1). Mono is
    larger than the script at the same px, so it is scaled by x-height. */
-[data-theme='day'] .font-script {
+.font-script {
   font-weight: 400;
   text-transform: none;
   letter-spacing: 0;
   color: rgb(var(--title));
   font-size-adjust: 0.3;
 }
-[data-theme='day'] .nav-label {
+.nav-label {
   font-size-adjust: 0.3;
 }
-[data-theme='day'] .frame-rule,
-[data-theme='day'] .theme-blue-border {
+.frame-rule,
+.theme-blue-border {
   border-color: rgb(var(--blue)) !important;
 }
-[data-theme='day'] .theme-blue-bg {
+.theme-blue-bg {
   background: rgb(var(--blue)) !important;
 }
-[data-theme='day'] .chip-selected,
-[data-theme='day'] .link-pill-fill {
+.chip-selected,
+.link-pill-fill {
   background: rgb(var(--hl)) !important;
   border-color: rgb(var(--hl)) !important;
 }
-[data-theme='day'] .link-pill:not(.link-pill-mobile):hover,
-[data-theme='day'] .link-pill-mobile.is-filled {
+.link-pill:not(.link-pill-mobile):hover,
+.link-pill-mobile.is-filled {
   border-color: rgb(var(--hl));
 }
 
@@ -88,8 +79,6 @@ body,
 
 body {
   @apply font-body text-ink antialiased;
-  /* Cormorant has a small x-height; keep it as legible as the old grotesk */
-  font-size-adjust: 0.46;
   font-weight: 500;
   overflow-x: hidden;
   background: rgb(var(--night));
@@ -166,7 +155,7 @@ body {
  * Typography — retro display nav + editorial serif
  * ------------------------------------------------------------------ */
 .nav-label {
-  font-family: 'Pinyon Script', 'Nanum Brush Script', cursive;
+  font-family: 'IBM Plex Mono', 'Nanum Gothic Coding', ui-monospace, monospace;
   color: rgb(var(--line));
   font-size: clamp(36px, 3.4vw, 54px);
   line-height: 1.1;
@@ -194,7 +183,7 @@ body {
   border-radius: 0;
   border: 1px solid rgb(var(--line) / 0.85);
   padding: 0.55em 1.3em;
-  font-family: 'Cormorant Garamond', 'Nanum Myeongjo', Georgia, serif;
+  font-family: 'IBM Plex Mono', 'Nanum Gothic Coding', ui-monospace, monospace;
   font-size: clamp(11px, 0.85vw, 13px);
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -308,11 +297,11 @@ body {
 .star-asterisk img {
   filter: invert(1);
 }
-[data-theme='day'] .star-asterisk img {
+.star-asterisk img {
   filter: none;
 }
 .star-asterisk {
-  font-family: 'Cormorant Garamond', 'Nanum Myeongjo', Georgia, serif;
+  font-family: 'IBM Plex Mono', 'Nanum Gothic Coding', ui-monospace, monospace;
   line-height: 0;
   user-select: none;
   color: rgb(var(--line));
@@ -342,34 +331,33 @@ body {
   }
 }
 
-.font-script, .font-display { font-size-adjust: none; }
 
 /* keywords marked ==like this== in the data (see RichText.jsx):
    brighter ink at night, blue in the day theme */
 .theme-key {
   color: rgb(var(--ink));
 }
-[data-theme='day'] .theme-key {
+.theme-key {
   color: rgb(var(--blue));
 }
 
 /* ---- day theme: home map, gallery, lightbox ---- */
 /* white-on-black art (logo, lines.svg) is inverted at night; show it as drawn */
-[data-theme='day'] img.invert {
+img.invert {
   filter: none;
 }
-[data-theme='day'] img[src$='lines.svg'] {
+img[src$='lines.svg'] {
   filter: invert(1);
 }
 /* nav plates become white cards with a blue rule and a soft black ghost */
-[data-theme='day'] .plate-ground {
+.plate-ground {
   background: #fff;
   box-shadow: 0 0 0 1px rgb(var(--blue));
 }
-[data-theme='day'] .plate-ghost {
+.plate-ghost {
   opacity: 0.75;
 }
 /* the photo flight keeps a black band, so its white title and scrims still read */
-[data-theme='day'] .gallery-band {
+.gallery-band {
   background: #000;
 }
