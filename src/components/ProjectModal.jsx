@@ -62,7 +62,7 @@ export default function ProjectModal({ project, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label={`${project.title} case study`}
-        className="relative w-full max-w-3xl overflow-hidden lg:max-w-5xl border border-white/85 bg-night"
+        className="theme-blue-border relative w-full max-w-3xl overflow-hidden lg:max-w-5xl border border-white/85 bg-night"
         initial={{ opacity: 0, scale: 0.965, y: 26 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.985, y: 16 }}
@@ -88,7 +88,7 @@ export default function ProjectModal({ project, onClose }) {
               case study · {String(workNumber(project.id)).padStart(2, '0')}
             </span>
             <h2 className="mt-2 font-script text-5xl font-normal lowercase leading-[1.05] text-ink md:text-7xl">
-              {project.title} <span aria-hidden>{project.emoji}</span>
+              <span className="theme-hl">{project.title}</span> <span aria-hidden>{project.emoji}</span>
             </h2>
             {cs.goal && (
               <p className="mt-4 max-w-2xl font-body font-light text-[16px] leading-relaxed text-ink/80 md:text-[18px]">
@@ -265,8 +265,8 @@ function RichBlock({ block, title }) {
       {label}
       <ol className="flex flex-col">
         {block.timeline.map((step) => (
-          <li key={step.v} className="relative border-l border-white/30 pb-6 pl-6 last:pb-0">
-            <span className="absolute -left-[4.5px] top-[0.55em] h-2 w-2 rounded-full bg-white" aria-hidden />
+          <li key={step.v} className="theme-blue-border relative border-l border-white/30 pb-6 pl-6 last:pb-0">
+            <span className="theme-blue-bg absolute -left-[4.5px] top-[0.55em] h-2 w-2 rounded-full bg-white" aria-hidden />
             <p className="font-body text-[11px] uppercase tracking-[0.25em] text-ink/55">
               {step.v} · {step.date}
             </p>

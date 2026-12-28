@@ -33,7 +33,7 @@ function Corner({ pos, size }) {
       strokeWidth="1.6"
       strokeLinecap="round"
       aria-hidden="true"
-      className="absolute h-auto text-white"
+      className="frame-corner absolute h-auto text-white"
       style={{ width: size, transform: flip, ...place }}
     >
       {CORNER_PATHS.map((d) => (
@@ -47,8 +47,8 @@ function Corner({ pos, size }) {
 export default function Frame({ corner = 'clamp(72px, 9vw, 132px)', className = '' }) {
   return (
     <div className={`pointer-events-none absolute inset-0 ${className}`} aria-hidden="true">
-      <div className="absolute inset-[10px] border border-white/90" />
-      <div className="absolute inset-[17px] border border-white/50" />
+      <div className="frame-rule absolute inset-[10px] border border-white/90" />
+      <div className="frame-rule absolute inset-[17px] border border-white/50" />
       {corner && corner !== 'none' && (
         <>
           <Corner pos="tl" size={corner} />

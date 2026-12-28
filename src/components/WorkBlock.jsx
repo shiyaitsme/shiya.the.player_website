@@ -154,7 +154,7 @@ export default function WorkBlock({ work, index = 0, single = false, onOpenCase 
             ref={mediaRef}
             onMouseMove={onTilt}
             onMouseLeave={resetTilt}
-            className="relative overflow-hidden shadow-[0_0_0_6px_rgb(var(--night)),0_0_0_7px_rgb(var(--line)/0.85),0_0_0_12px_rgb(var(--night)),0_0_0_13px_rgb(var(--line)/0.35)] transition-transform duration-200 ease-out will-change-transform"
+            className="relative overflow-hidden shadow-[0_0_0_6px_rgb(var(--night)),0_0_0_7px_rgb(var(--frame)/0.85),0_0_0_12px_rgb(var(--night)),0_0_0_13px_rgb(var(--frame)/0.35)] transition-transform duration-200 ease-out will-change-transform"
             // Only forced to a fixed box when there's no real media to show its
             // own aspect ratio — every other work keeps its native proportions
             // (a portrait piece stays portrait, a wide one stays wide) instead
@@ -211,7 +211,7 @@ export default function WorkBlock({ work, index = 0, single = false, onOpenCase 
             read as a duplicated heading, so it's only shown in the works list. */}
         {!single && (
           <h3 className="font-script text-5xl font-normal leading-[1.05] md:text-[56px]">
-            {work.title} <span aria-hidden>{work.emoji}</span>
+            <span className="theme-hl">{work.title}</span> <span aria-hidden>{work.emoji}</span>
           </h3>
         )}
         {work.body.map((para, i) => (

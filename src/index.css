@@ -12,26 +12,76 @@
   --night: 6 6 6;
   --ink: 244 243 255;
   --line: 255 255 255;
+  --frame: 255 255 255;
   --ground-1: 46 46 46;
   --ground-2: 18 18 18;
   --page-1: 38 38 38;
   --page-2: 16 16 16;
 }
-/* Day: the old-paper white of the v2 portfolio PDF (sampled 223 220 211)
-   with warm near-black ink */
-[data-theme='paper'] {
-  --night: 223 220 211;
-  --ink: 22 20 18;
-  --line: 22 20 18;
-  --ground-1: 236 233 225;
-  --ground-2: 228 225 216;
-  --page-1: 234 231 222;
-  --page-2: 226 223 213;
+/* Day: functional, after her "Mindless Consumption, October 2025" reference —
+   white ground, black monospace, acid highlighter, blue outlines.
+   Colours sampled from the reference image. */
+[data-theme='day'] {
+  --night: 255 255 255;
+  --ink: 0 0 0;
+  --line: 0 0 0;
+  --ground-1: 255 255 255;
+  --ground-2: 255 255 255;
+  --page-1: 255 255 255;
+  --page-2: 255 255 255;
+  --hl: 214 231 48;
+  --blue: 81 114 190;
+  --frame: 81 114 190;
 }
-[data-theme='paper'] .grain {
-  /* the specks are white; invert them to dark fibres on paper */
-  filter: invert(1);
-  opacity: 0.1;
+[data-theme='day'] .grain,
+[data-theme='day'] .rings,
+[data-theme='day'] .frame-corner {
+  display: none;
+}
+[data-theme='day'] body,
+[data-theme='day'] .font-body,
+[data-theme='day'] .font-serif,
+[data-theme='day'] .font-display,
+[data-theme='day'] .font-script,
+[data-theme='day'] .nav-label,
+[data-theme='day'] .link-pill {
+  font-family: 'IBM Plex Mono', 'Nanum Gothic Coding', ui-monospace, monospace;
+  font-style: normal;
+}
+/* script-sized titles: mono is much larger at the same px, so scale it
+   down by x-height and set it thin and uppercase like the reference headline */
+[data-theme='day'] .font-script {
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-size-adjust: 0.3;
+}
+[data-theme='day'] .nav-label {
+  font-size-adjust: 0.3;
+}
+/* the highlighter: an inline span so it wraps line by line like marker */
+[data-theme='day'] .theme-hl {
+  background: rgb(var(--hl));
+  color: #000;
+  padding: 0 0.18em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+[data-theme='day'] .frame-rule,
+[data-theme='day'] .theme-blue-border {
+  border-color: rgb(var(--blue)) !important;
+}
+[data-theme='day'] .theme-blue-bg {
+  background: rgb(var(--blue)) !important;
+}
+[data-theme='day'] .chip-selected,
+[data-theme='day'] .link-pill-fill {
+  background: rgb(var(--hl)) !important;
+  border-color: rgb(var(--hl)) !important;
+}
+[data-theme='day'] .link-pill:not(.link-pill-mobile):hover,
+[data-theme='day'] .link-pill-mobile.is-filled {
+  border-color: rgb(var(--hl));
 }
 
 html,
@@ -263,7 +313,7 @@ body {
 .star-asterisk img {
   filter: invert(1);
 }
-[data-theme='paper'] .star-asterisk img {
+[data-theme='day'] .star-asterisk img {
   filter: none;
 }
 .star-asterisk {
