@@ -26,7 +26,8 @@ npm run preview
   block (`WorkBlock`); the **photography** category instead renders as a
   masonry wall with a lightbox (`PhotoGrid` + `Lightbox`).
 - **Easter egg:** a 3D glass butterfly on the Works page; clicking it drops
-  into the 3D "world archive" scene.
+  into the 3D "world archive" scene. Leave it with the "back · esc" button
+  (top right) or the Esc key.
 - **Mobile (`<768px`) gets a different home map**, not a shrunk copy of the
   desktop one. See "Mobile map" below.
 ---

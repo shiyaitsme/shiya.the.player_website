@@ -1,7 +1,7 @@
 import { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls, MeshTransmissionMaterial, MeshReflectorMaterial, Stars } from '@react-three/drei'
-import { EffectComposer, Bloom, Vignette, Noise, ChromaticAberration } from '@react-three/postprocessing'
+import { EffectComposer, Bloom, Vignette, Noise } from '@react-three/postprocessing'
 import { motion } from 'framer-motion'
 import * as THREE from 'three'
 import { works } from '../../data/projects'
@@ -189,7 +189,7 @@ function CheckerFloor() {
         blur={[160, 60]}
         mixBlur={6}
         mixStrength={0.7}
-        resolution={256}
+        resolution={192}
         depthScale={1}
         minDepthThreshold={0.8}
         maxDepthThreshold={1.4}
@@ -222,8 +222,8 @@ function GlassSphere() {
         temporalDistortion={0.1}
         color="#dfe9ff"
         background={new THREE.Color('#0a1442')}
-        resolution={256}
-        samples={4}
+        resolution={192}
+        samples={2}
       />
     </mesh>
   )
@@ -451,9 +451,10 @@ function Scene({ textures }) {
         rotateSpeed={0.6}
       />
 
-      <EffectComposer>
-        <Bloom intensity={0.9} luminanceThreshold={0.15} luminanceSmoothing={0.4} />
-        <ChromaticAberration offset={[0.0008, 0.0012]} />
+      {/* multisampling 0: the default 8x MSAA on every post pass was the
+          single biggest GPU cost here (fans spinning up) */}
+      <EffectComposer multisampling={0}>
+        <Bloom mipmapBlur intensity={0.9} luminanceThreshold={0.15} luminanceSmoothing={0.4} />
         <Noise opacity={0.045} />
         <Vignette eskil={false} offset={0.25} darkness={0.85} />
       </EffectComposer>
@@ -478,6 +479,15 @@ export default function WorldArchive({ onClose }) {
   const { textures, loaded, total } = useArchiveTextures(urls)
   const ready = textures !== null
 
+  // Esc always gets you out, even if the button is missed
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose?.()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+
   return (
     <motion.div
       className="fixed inset-0 z-[140] touch-none bg-black"
@@ -488,7 +498,7 @@ export default function WorldArchive({ onClose }) {
     >
       {ready ? (
         <SceneBoundary>
-          <Canvas camera={{ position: [0, 3, 19], fov: 50 }} dpr={[1, 1.3]}>
+          <Canvas camera={{ position: [0, 3, 19], fov: 50 }} dpr={1} gl={{ antialias: false, powerPreference: 'high-performance' }}>
             <Suspense fallback={null}>
               <Scene textures={textures} />
             </Suspense>
@@ -497,12 +507,12 @@ export default function WorldArchive({ onClose }) {
       ) : (
         <div className="absolute inset-0 grid place-items-center bg-black">
           <div className="flex flex-col items-center gap-4">
-            <span className="font-body text-xs uppercase tracking-[0.4em] text-white/70">
+            <span className="font-body text-xs uppercase tracking-[0.4em] text-[#ffffffb3]">
               entering the archive…
             </span>
-            <div className="h-[2px] w-48 overflow-hidden bg-white/15">
+            <div className="h-[2px] w-48 overflow-hidden bg-[#ffffff26]">
               <div
-                className="h-full bg-white transition-[width] duration-200"
+                className="h-full bg-[#ffffff] transition-[width] duration-200"
                 style={{ width: `${total ? (loaded / total) * 100 : 0}%` }}
               />
             </div>
@@ -511,16 +521,17 @@ export default function WorldArchive({ onClose }) {
       )}
 
       <div className="pointer-events-none absolute inset-0 flex items-start justify-between p-6 md:p-10">
-        <span className="font-body text-xs uppercase tracking-[0.4em] text-white/80">
+        <span className="font-body text-xs uppercase tracking-[0.4em] text-[#ffffffcc]">
           world archive
         </span>
         <button
           type="button"
           onClick={onClose}
-          className="pointer-events-auto inline-flex items-center gap-1.5 font-body text-xs uppercase tracking-[0.35em] text-white/70 transition-colors hover:text-white"
+          aria-label="Back (Esc)"
+          className="pointer-events-auto z-10 inline-flex items-center gap-1.5 border border-[#ffffff66] px-3 py-2 font-body text-xs uppercase tracking-[0.35em] text-[#ffffffcc] transition-colors hover:border-[#ffffff] hover:text-[#ffffff]"
         >
           <ArrowIcon deg={180} style={{ width: '0.9em', height: '0.9em' }} />
-          back
+          back · esc
         </button>
       </div>
     </motion.div>

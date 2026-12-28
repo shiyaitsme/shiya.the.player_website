@@ -236,7 +236,7 @@ function Scene({ trackRef, cols, rows, cropEdges }) {
   )
 }
 
-export default function ScrollGalleryScene({ trackRef }) {
+export default function ScrollGalleryScene({ trackRef, active = true }) {
   const isMobile = useIsMobile()
   const cols = isMobile ? 3 : 4
   const rows = isMobile ? 4 : 3
@@ -244,8 +244,9 @@ export default function ScrollGalleryScene({ trackRef }) {
   return (
     <Canvas
       camera={{ position: [0, 0, 30], fov: 45 }}
-      dpr={[1, 1.5]}
-      gl={{ antialias: true, alpha: true }}
+      dpr={[1, 1.25]}
+      frameloop={active ? 'always' : 'never'}
+      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
     >
       <Scene trackRef={trackRef} cols={cols} rows={rows} cropEdges={!isMobile} />
     </Canvas>

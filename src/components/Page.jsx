@@ -233,7 +233,7 @@ export default function Page({ view, onClose }) {
           >
             <div className="absolute inset-0 bg-black/80 backdrop-blur-xl" />
             <motion.span
-              className="relative font-script text-4xl lowercase text-ink md:text-6xl"
+              className="relative font-script text-4xl lowercase text-[#ffffff] md:text-6xl"
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}

@@ -581,6 +581,19 @@ Keep it smooth. Main bundle ≈ 122KB gzip JS. **three.js / R3F live in a
 lazy-loaded chunk** (`ButterflyEgg`/`ArchiveWorld`, ~240KB gzip) that only loads
 on the Works page — keep it out of the main bundle. Prefer CSS/GSAP transforms
 and Framer; avoid heavy per-frame React state. Honor `prefers-reduced-motion`.
+- GPU budget (2026-12, after "电脑又在炸"): the home `ScrollGallery` canvas
+  uses `frameloop={active?'always':'never'}`; `active` = on-screen
+  (IntersectionObserver) AND no page open (`paused={!!view}` from App). dpr
+  capped `[1,1.25]`. `WorldArchive` runs `dpr={1}`, `antialias:false`,
+  `EffectComposer multisampling={0}`, Bloom `mipmapBlur`, no
+  ChromaticAberration, reflector resolution 192 / samples 2. Don't raise
+  these without a reason.
+- Archive exit: in the white theme `text-white` maps to ink, so anything that
+  must stay light on the dark archive (back button, labels, Page teaser) uses
+  fixed hex colours (`text-[#ffffffcc]`). The archive has a bordered
+  "back · esc" button (`z-10`, `aria-label="Back (Esc)"`) and an Esc key
+  handler calling `onClose`. Before this fix the back button was black on
+  black, so she couldn't get out.
 
 ## Works-page 3D (lazy, three.js + @react-three/fiber)
 - `components/butterfly/ButterflyEgg.jsx` — green-glass FBX butterfly (exact

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import SafeMount from './butterfly/SafeMount'
 
@@ -29,9 +29,20 @@ function StaticGrid() {
   )
 }
 
-export default function ScrollGallery() {
+export default function ScrollGallery({ paused = false }) {
   const trackRef = useRef(null)
   const reduceMotion = useReducedMotion()
+  // The WebGL scene used to render every frame forever, even scrolled away or
+  // under an open page / the 3D archive. Now it stops when off screen or covered.
+  const [onScreen, setOnScreen] = useState(false)
+  useEffect(() => {
+    const el = trackRef.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { rootMargin: '200px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  const active = onScreen && !paused
 
   return (
     <section ref={trackRef} className="relative z-20 h-[300vh] w-full">
@@ -42,7 +53,7 @@ export default function ScrollGallery() {
           ) : (
             <SafeMount>
               <Suspense fallback={<StaticGrid />}>
-                <ScrollGalleryScene trackRef={trackRef} />
+                <ScrollGalleryScene trackRef={trackRef} active={active} />
               </Suspense>
             </SafeMount>
           )}

@@ -87,7 +87,7 @@ export default function App() {
       {/* same solid hairline as the footer, between the map and the photo wall; inset 17px so it ends on the frame's inner rule instead of crossing it */}
       <div className="relative z-20 mx-[17px] h-px bg-white/35" aria-hidden="true" />
 
-      <ScrollGallery />
+      <ScrollGallery paused={!!view} />
       <HomeFooter />
 
       {/* content page (section or single work) */}
