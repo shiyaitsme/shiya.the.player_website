@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import ArrowIcon from './ArrowIcon'
+import RichText from './RichText'
 import useIsMobile from '../hooks/useIsMobile'
 
 /** Outlined pill with two different fill interactions:
@@ -211,12 +212,12 @@ export default function WorkBlock({ work, index = 0, single = false, onOpenCase 
             read as a duplicated heading, so it's only shown in the works list. */}
         {!single && (
           <h3 className="font-script text-5xl font-normal leading-[1.05] md:text-[56px]">
-            <span className="theme-hl">{work.title}</span> <span aria-hidden>{work.emoji}</span>
+            {work.title} <span aria-hidden>{work.emoji}</span>
           </h3>
         )}
         {work.body.map((para, i) => (
           <p key={i} className={i === 0 && single ? 'text-[15px] leading-relaxed md:text-[17px]' : 'mt-4 text-[15px] leading-relaxed md:text-[17px]'}>
-            {para}
+            <RichText text={para} />
           </p>
         ))}
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">

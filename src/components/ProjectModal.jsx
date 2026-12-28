@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import ArchDiagram from './ArchDiagram'
 import CodeBlock from './CodeBlock'
+import RichText from './RichText'
 import { workNumber } from '../data/projects'
 
 /**
@@ -88,14 +89,14 @@ export default function ProjectModal({ project, onClose }) {
               case study · {String(workNumber(project.id)).padStart(2, '0')}
             </span>
             <h2 className="mt-2 font-script text-5xl font-normal lowercase leading-[1.05] text-ink md:text-7xl">
-              <span className="theme-hl">{project.title}</span> <span aria-hidden>{project.emoji}</span>
+              {project.title} <span aria-hidden>{project.emoji}</span>
             </h2>
             {cs.goal && (
               <p className="mt-4 max-w-2xl font-body font-light text-[16px] leading-relaxed text-ink/80 md:text-[18px]">
                 <span className="font-body text-[11px] uppercase tracking-[0.3em] text-white">
                   research goal —{' '}
                 </span>
-                {cs.goal}
+                <RichText text={cs.goal} />
               </p>
             )}
           </header>
@@ -129,7 +130,7 @@ export default function ProjectModal({ project, onClose }) {
               {cs.body?.length > 0 && (
                 <div className="mt-6 flex flex-col gap-5 font-body font-light text-[15px] leading-relaxed text-ink/80 md:text-[17px] [&_blockquote]:max-w-[46rem] [&_p]:max-w-[46rem] [&_ul]:max-w-[46rem]">
                   {cs.body.map((para, i) => {
-                    if (typeof para === 'string') return <p key={i}>{para}</p>
+                    if (typeof para === 'string') return <p key={i}><RichText text={para} /></p>
                     if (para.quote || para.list || para.timeline || para.architecture) {
                       return <RichBlock key={i} block={para} title={project.title} />
                     }
@@ -154,7 +155,7 @@ export default function ProjectModal({ project, onClose }) {
                             {para.heading}
                           </p>
                         )}
-                        <p>{para.text}</p>
+                        <p><RichText text={para.text} /></p>
                         {para.image && (
                           <DeepDiveImage src={para.image} alt={`${project.title} — ${para.heading}`} />
                         )}
@@ -216,7 +217,7 @@ function RichBlock({ block, title }) {
         {label}
         {block.quote.map((line) => (
           <blockquote key={line} className="border-l border-white/50 pl-4 font-display text-[18px] italic leading-relaxed text-ink md:text-[21px]">
-            {line}
+            <RichText text={line} />
           </blockquote>
         ))}
         {block.note && <p className="text-[13px] text-ink/55">{block.note}</p>}
@@ -227,11 +228,11 @@ function RichBlock({ block, title }) {
     return (
       <div className="flex flex-col gap-3">
         {label}
-        {block.text && <p>{block.text}</p>}
+        {block.text && <p><RichText text={block.text} /></p>}
         <ul className="flex flex-col gap-2">
           {block.list.map((item) => (
             <li key={item} className="relative pl-5 before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2.5 before:bg-white/60">
-              {item}
+              <RichText text={item} />
             </li>
           ))}
         </ul>
@@ -271,17 +272,17 @@ function RichBlock({ block, title }) {
               {step.v} · {step.date}
             </p>
             <p className="mt-1 font-display text-[19px] italic text-ink md:text-[21px]">{step.title}</p>
-            <p className="mt-2">{step.chose}</p>
+            <p className="mt-2"><RichText text={step.chose} /></p>
             {step.dropped && (
               <p className="mt-2 text-ink/60">
                 <span className="text-[11px] uppercase tracking-[0.2em] text-ink/45">dropped — </span>
-                {step.dropped}
+                <RichText text={step.dropped} />
               </p>
             )}
             {step.learned && (
               <p className="mt-2 text-ink/90">
                 <span className="text-[11px] uppercase tracking-[0.2em] text-white">learned — </span>
-                {step.learned}
+                <RichText text={step.learned} />
               </p>
             )}
           </li>

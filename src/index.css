@@ -31,6 +31,7 @@
   --page-2: 255 255 255;
   --hl: 214 231 48;
   --blue: 81 114 190;
+  --title: 95 125 0;
   --frame: 81 114 190;
 }
 [data-theme='day'] .grain,
@@ -48,24 +49,18 @@
   font-family: 'IBM Plex Mono', 'Nanum Gothic Coding', ui-monospace, monospace;
   font-style: normal;
 }
-/* script-sized titles: mono is much larger at the same px, so scale it
-   down by x-height and set it thin and uppercase like the reference headline */
+/* titles: the body mono at normal weight and case, in a green darkened
+   from the highlighter so it reads on white (contrast about 5:1). Mono is
+   larger than the script at the same px, so it is scaled by x-height. */
 [data-theme='day'] .font-script {
-  font-weight: 300;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: rgb(var(--title));
   font-size-adjust: 0.3;
 }
 [data-theme='day'] .nav-label {
   font-size-adjust: 0.3;
-}
-/* the highlighter: an inline span so it wraps line by line like marker */
-[data-theme='day'] .theme-hl {
-  background: rgb(var(--hl));
-  color: #000;
-  padding: 0 0.18em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 [data-theme='day'] .frame-rule,
 [data-theme='day'] .theme-blue-border {
@@ -348,3 +343,12 @@ body {
 }
 
 .font-script, .font-display { font-size-adjust: none; }
+
+/* keywords marked ==like this== in the data (see RichText.jsx):
+   brighter ink at night, blue in the day theme */
+.theme-key {
+  color: rgb(var(--ink));
+}
+[data-theme='day'] .theme-key {
+  color: rgb(var(--blue));
+}
