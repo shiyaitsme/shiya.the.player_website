@@ -278,7 +278,7 @@ function RichBlock({ block, title }) {
           ))}
         </div>
         {block.architecture.caption && (
-          <p className="text-[13px] leading-relaxed text-ink/60">{block.architecture.caption}</p>
+          <p className="text-[13px] leading-relaxed text-ink/60"><RichText text={block.architecture.caption} /></p>
         )}
       </div>
     )

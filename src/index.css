@@ -375,23 +375,18 @@ img[src$='lines.svg'] {
   opacity: 0.15;
 }
 
-/* Deep-dive PDF export (src/lib/exportDeepDive.js): print only the open
-   ProjectModal panel, unclipped, without scrim or buttons. */
+/* Deep-dive PDF export (src/lib/exportDeepDive.js): a clone of the open
+   ProjectModal panel is put in #dd-print-root on <body>; print only that. */
+#dd-print-root { display: none; }
 @media print {
-  html.print-deepdive body * { visibility: hidden; }
-  html.print-deepdive [data-dd-panel],
-  html.print-deepdive [data-dd-panel] * { visibility: visible; }
-  html.print-deepdive [data-dd-noprint] { display: none !important; }
-  html.print-deepdive [data-dd-overlay] {
-    position: absolute !important; inset: 0 auto auto 0 !important;
-    width: 100% !important; overflow: visible !important; padding: 0 !important; display: block !important;
+  html.print-deepdive, html.print-deepdive body { height: auto !important; overflow: visible !important; background: #fff; }
+  html.print-deepdive body > *:not(#dd-print-root) { display: none !important; }
+  html.print-deepdive #dd-print-root { display: block; }
+  html.print-deepdive #dd-print-root [data-dd-panel] {
+    max-width: none !important; border: none !important; transform: none !important; overflow: visible !important; opacity: 1 !important;
   }
-  html.print-deepdive [data-dd-panel] {
-    max-width: none !important; border: none !important; transform: none !important; overflow: visible !important;
-  }
-  html.print-deepdive [data-dd-panel] > [aria-hidden] { display: none; }
-  html.print-deepdive [data-dd-scroll] { max-height: none !important; overflow: visible !important; }
-  html.print-deepdive body { overflow: visible !important; }
+  html.print-deepdive #dd-print-root [data-dd-panel] > [aria-hidden] { display: none; }
+  html.print-deepdive #dd-print-root [data-dd-scroll] { max-height: none !important; overflow: visible !important; }
   html.print-deepdive img, html.print-deepdive li, html.print-deepdive blockquote { break-inside: avoid; }
   html.print-deepdive * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

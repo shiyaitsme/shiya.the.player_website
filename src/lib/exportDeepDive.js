@@ -71,16 +71,30 @@ export function exportMarkdown(project) {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
+// The modal sits inside the site's transformed/clipped page wrappers, so
+// printing it in place cuts off everything outside the document height
+// (header and images went missing). Print a clone placed directly on <body>.
 export function exportPdf(project) {
+  const panel = document.querySelector('[data-dd-panel]')
+  if (!panel) return
   const root = document.documentElement
   const prevTitle = document.title
+  const host = document.createElement('div')
+  host.id = 'dd-print-root'
+  const clone = panel.cloneNode(true)
+  clone.querySelectorAll('[data-dd-noprint]').forEach((n) => n.remove())
+  clone.removeAttribute('style')
+  host.appendChild(clone)
+  document.body.appendChild(host)
   document.title = `deep-dive-${String(workNumber(project.id)).padStart(2, '0')}-${project.id}` // default PDF filename
   root.classList.add('print-deepdive')
   const done = () => {
     root.classList.remove('print-deepdive')
     document.title = prevTitle
+    host.remove()
     window.removeEventListener('afterprint', done)
   }
   window.addEventListener('afterprint', done)
-  window.print()
+  // let the cloned images decode before the print snapshot
+  Promise.all([...host.querySelectorAll('img')].map((im) => im.decode().catch(() => {}))).then(() => window.print())
 }
