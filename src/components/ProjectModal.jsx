@@ -4,6 +4,7 @@ import ArchDiagram from './ArchDiagram'
 import CodeBlock from './CodeBlock'
 import RichText from './RichText'
 import { workNumber } from '../data/projects'
+import { exportMarkdown, exportPdf } from '../lib/exportDeepDive'
 
 /**
  * ProjectModal — the "project deep-dive" / case-study overlay opened from a
@@ -45,6 +46,7 @@ export default function ProjectModal({ project, onClose }) {
 
   return (
     <motion.div
+      data-dd-overlay
       className="no-scrollbar fixed inset-0 z-[120] flex items-start justify-center overflow-y-auto overscroll-contain px-4 py-[6vh] md:py-[8vh]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -60,6 +62,7 @@ export default function ProjectModal({ project, onClose }) {
 
       {/* glass panel */}
       <motion.div
+        data-dd-panel
         role="dialog"
         aria-modal="true"
         aria-label={`${project.title} case study`}
@@ -77,12 +80,31 @@ export default function ProjectModal({ project, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="Close"
+          data-dd-noprint
           className="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center border border-white/60 text-ink/80 transition hover:bg-white hover:text-night"
         >
           <span className="text-lg leading-none">×</span>
         </button>
+        {/* one-click export: PDF (print dialog → Save as PDF) or Markdown */}
+        <div data-dd-noprint className="absolute right-16 top-4 z-10 flex gap-2">
+          {[
+            ['pdf', () => exportPdf(project)],
+            ['md', () => exportMarkdown(project)],
+          ].map(([label, fn]) => (
+            <button
+              key={label}
+              type="button"
+              onClick={fn}
+              aria-label={`Export deep dive as ${label.toUpperCase()}`}
+              title={`Export as ${label.toUpperCase()}`}
+              className="h-9 border border-white/60 px-3 font-body text-[11px] uppercase tracking-[0.2em] text-ink/80 transition hover:bg-white hover:text-night"
+            >
+              ↓ {label}
+            </button>
+          ))}
+        </div>
 
-        <div className="no-scrollbar relative max-h-[82vh] overflow-y-auto px-6 py-8 md:px-10 md:py-10 lg:max-h-[86vh] lg:px-14">
+        <div data-dd-scroll className="no-scrollbar relative max-h-[82vh] overflow-y-auto px-6 py-8 md:px-10 md:py-10 lg:max-h-[86vh] lg:px-14">
           {/* [Header] title + research goal */}
           <header>
             <span className="font-body text-[11px] uppercase tracking-[0.4em] text-ink/55">
