@@ -24,7 +24,7 @@ first for the product/architecture; this file is the operational cheat-sheet.
   copy (`==…==`, see README). How it works: README "Design system". When
   adding colours, use the theme variables (`rgb(var(--line))`, `bg-night`,
   `text-white` = contrast colour) rather than hex, or day mode breaks. Hex
-  that must stay fixed: photo scrims, the play triangle, the gallery title.
+  that must stay fixed: photo scrims, the play triangle.
   The 3D world archive stays dark in both themes.
 - **Aurora added as work 00 (2026-12-29)**: her main grad-portfolio piece
   (Notion 026), `src/data/works/00-aurora.js`, `category: 'realtime-generative'`,
@@ -886,32 +886,17 @@ changing the approach again, they're each backed by a real rejected attempt.
   sync) riding on top of the envelope. If asked to make the motion feel
   different again, tune this envelope function before reaching for a
   different animation architecture.
-- **Title legibility — two rejected approaches, keep both "why not" reasons
-  handy since this will probably come up again if the title asset changes.**
-  The title graphic (`scroll_gallery_luminous-flight_white-fill_white-
-  stroke.svg`, centered, `max-h-[75vh] max-w-[75vw]`, frontmost layer —
-  `z-20`, above the tiles, sitting closer to the viewer per the user's
-  explicit ask) needs to stay legible over a busy mix of a bright pastel
-  background AND photos ranging from near-black to near-white. Two fixes
-  were tried and explicitly called "cheap/ugly" by the user before landing
-  on the current one:
-  1. A layered white `drop-shadow` glow around originally-dark text — read
-     as a kitschy halo effect.
-  2. Inverting the text to white + `mix-blend-mode: difference` — technically
-     removed the glow, but produced a patchy, inconsistent color as the text
-     crossed between the light background and differently-toned photos
-     (each letter effectively re-tinting per pixel underneath it).
-  3. **Current, accepted fix**: every gallery tile gets a flat **35% black
-     scrim**, and the title is a plain white asset with no filter/blend-mode
-     tricks at all. In the R3F scene this is a `color={[0.65,0.65,0.65]}`
-     tint on each tile's `meshBasicMaterial` (multiplying a texture's RGB by
-     0.65 is the same math as compositing black at 35% opacity over an
-     opaque photo — cheaper than a second overlay plane/draw call); the
-     `StaticGrid` fallback uses a real `bg-black/35` overlay div per tile
-     since it has no shader to lean on. This works precisely because the
-     backdrop is now uniformly darker everywhere, so one flat text color
-     reads consistently — don't reach for a per-pixel trick again unless the
-     scrim idea itself gets rejected.
+- **Gallery look (current, 2026 white theme)**: no black band. The section
+  shows the site's white ground + letsrevolve texture. The title is her own
+  `scroll_gallery_luminous-flight_black-glow.png` (black text with a glow she
+  made herself), centered, `max-h-[75vh] max-w-[75vw]`, `z-20` above the
+  tiles. Tiles have no grey tint; their peak opacity is `PHOTO = 0.55` in
+  `ScrollGalleryScene.jsx` (she compared 100/75/55% and picked 55). The
+  `StaticGrid` fallback matches with a `bg-white/45` overlay per tile.
+  History, in case title legibility comes up again: on the old dark band a
+  white drop-shadow glow and a `mix-blend-mode: difference` title were both
+  rejected as cheap; the accepted dark-band fix was a 35% black scrim with a
+  plain white SVG title (now retired to `~/shiya.the.player_asset_backup/`).
 - **Photo assets**: `public/assets/scroll_gallery/scroll_gallery_01..12.jpg`,
   center-square-cropped from the user's originals (re-cropped once already —
   `01` was originally center-cropped and cut the subject out of frame; now

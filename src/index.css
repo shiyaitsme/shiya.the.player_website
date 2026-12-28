@@ -357,10 +357,6 @@ img[src$='lines.svg'] {
 .plate-ghost {
   opacity: 0.75;
 }
-/* the photo flight keeps a black band, so its white title and scrims still read */
-.gallery-band {
-  background: #000;
-}
 
 /* background texture: her "letsrevolve" ink-splash outlines, white removed
    (public/assets/bg/letsrevolve.png, transparent PNG), black at 15%.

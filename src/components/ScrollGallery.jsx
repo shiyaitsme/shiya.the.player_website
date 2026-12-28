@@ -22,7 +22,7 @@ function StaticGrid() {
           />
           {/* 35% black scrim so the white title text reads consistently
               over every photo, light or dark */}
-          <div className="absolute inset-0 rounded-sm bg-black/35" />
+          <div className="absolute inset-0 rounded-sm bg-white/45" />
         </div>
       ))}
     </div>
@@ -34,7 +34,7 @@ export default function ScrollGallery() {
   const reduceMotion = useReducedMotion()
 
   return (
-    <section ref={trackRef} className="gallery-band relative z-20 h-[300vh] w-full">
+    <section ref={trackRef} className="relative z-20 h-[300vh] w-full">
       <div className="sticky top-0 h-dvh w-full overflow-hidden">
         <div className="relative z-10 h-full w-full">
           {reduceMotion ? (
@@ -57,7 +57,7 @@ export default function ScrollGallery() {
             filter/blend-mode trick on the title itself. */}
         <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
           <img
-            src="/assets/scroll_gallery_luminous-flight_white-fill_white-stroke.svg"
+            src="/assets/scroll_gallery_luminous-flight_black-glow.png"
             alt=""
             className="max-h-[75vh] max-w-[75vw] object-contain"
           />

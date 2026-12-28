@@ -136,7 +136,9 @@ One theme, after her "Mindless Consumption, October 2025" reference: white
 ground, black `IBM Plex Mono` everywhere (Nanum Gothic Coding for Hangul),
 titles in green `rgb(95 125 0)`, highlighter `rgb(214 231 48)` on the selected
 filter chip and link pills, blue `rgb(81 114 190)` only for keywords. All
-frames, rules and outlines are black. The home photo flight keeps a black band.
+frames, rules and outlines are black. The home photo flight sits on the same
+white + texture ground: photos peak at 55% opacity, under her black glowing
+"Luminous Flight" title (`scroll_gallery_luminous-flight_black-glow.png`).
 - **Background:** `public/assets/bg/letsrevolve.png`, ink-splash outlines
   with the white removed, drawn black at 15% (`.bg-texture` in `index.css`)
   behind the home map and content pages. The deep-dive panel stays solid white.

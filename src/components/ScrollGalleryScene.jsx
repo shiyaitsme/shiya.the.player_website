@@ -6,6 +6,9 @@ import useIsMobile from '../hooks/useIsMobile'
 
 const UNIT = 2 // each square is 2x2 world units
 const GAP = 0.35
+// Peak tile opacity over the white page (she picked 55%: photos read as a
+// soft wash so the black glow title stays on top)
+const PHOTO = 0.55
 const STEP = UNIT + GAP
 
 // How far the initial scatter sits outside each tile's final grid slot —
@@ -151,7 +154,7 @@ function Tile({ tile, texture, progressRef }) {
     )
 
     mesh.scale.setScalar(THREE.MathUtils.lerp(tile.startScale, 1, posT))
-    if (mesh.material) mesh.material.opacity = THREE.MathUtils.lerp(tile.startOpacity, 1, posT)
+    if (mesh.material) mesh.material.opacity = THREE.MathUtils.lerp(tile.startOpacity * PHOTO, PHOTO, posT)
   })
 
   return (
@@ -161,7 +164,7 @@ function Tile({ tile, texture, progressRef }) {
           same math as a 35% black scrim composited over an opaque photo
           (base * (1 - 0.35)), so every tile reads consistently darker for
           the white title text without a second overlay plane/draw call */}
-      <meshBasicMaterial map={texture} color={[0.65, 0.65, 0.65]} transparent toneMapped={false} />
+      <meshBasicMaterial map={texture} transparent toneMapped={false} />
     </mesh>
   )
 }
