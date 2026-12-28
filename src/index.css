@@ -332,13 +332,15 @@ body {
 }
 
 
-/* keywords marked ==like this== in the data (see RichText.jsx):
-   shown in blue (the only blue on the site) */
+/* keywords marked ==like this== in the data (see RichText.jsx): black text
+   on a blue highlighter stroke covering the lower 40% of the line, at 28%
+   (she picked option 4; blue text on blue read muddy). The only blue on the site. */
 .theme-key {
   color: rgb(var(--ink));
-}
-.theme-key {
-  color: rgb(var(--blue));
+  background: linear-gradient(to top, rgb(var(--blue) / 0.28) 40%, transparent 40%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.1em;
 }
 
 /* ---- day theme: home map, gallery, lightbox ---- */

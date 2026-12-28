@@ -4,6 +4,10 @@ Context for Claude Code (or any agent) working in this repo. Read `README.md`
 first for the product/architecture; this file is the operational cheat-sheet.
 
 ## Start here (2026-10-17)
+- **Keyword highlight (2026-12-29)**: keywords were blue text; she asked for
+  a half-height highlight under them. Of six options she picked black text
+  + blue stroke 40% of the line high at 28% (blue text on a blue stroke read
+  muddy; 50% opacity looked like a marker). `.theme-key` in `index.css`.
 - **No blue frames (2026-12-29)**: she disliked the blue outlines; every frame,
   rule, plate edge, image frame and timeline line is black. Blue stays only on
   `==keywords==`.

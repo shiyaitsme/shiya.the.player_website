@@ -1,6 +1,6 @@
 /**
  * Renders copy from the data files, turning ==keyword== into a highlighted
- * span (blue in the day theme, brighter ink at night; see .theme-key in
+ * span (black text on a low blue highlighter stroke; see .theme-key in
  * index.css). Anything else is plain text, so existing copy is unaffected.
  */
 export default function RichText({ text }) {

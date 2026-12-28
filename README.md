@@ -135,7 +135,8 @@ white, so recolor again after regenerating.
 One theme, after her "Mindless Consumption, October 2025" reference: white
 ground, black `IBM Plex Mono` everywhere (Nanum Gothic Coding for Hangul),
 titles in green `rgb(95 125 0)`, highlighter `rgb(214 231 48)` on the selected
-filter chip and link pills, blue `rgb(81 114 190)` only for keywords. All
+filter chip and link pills, blue `rgb(81 114 190)` only for the keyword
+highlight. All
 frames, rules and outlines are black. The home photo flight sits on the same
 white + texture ground: photos peak at 55% opacity, under her black glowing
 "Luminous Flight" title (`scroll_gallery_luminous-flight_black-glow.png`).
@@ -146,7 +147,9 @@ white + texture ground: photos peak at 55% opacity, under her black glowing
   `night` (the ground, white here) and `white` (the line colour, black here) read
   them. Use these rather than hex.
 - **Keywords:** wrap a phrase in `==…==` in any work's copy; `RichText.jsx`
-  renders it blue. Use sparingly, about one or two per paragraph.
+  renders it as black text on a blue highlighter stroke (lower 40% of the
+  line, 28% opacity; `.theme-key` in `index.css`). Use sparingly, about one
+  or two per paragraph.
 - Font class names (`font-script`, `font-body`…) are kept from the old
   "Afterglow" night design but all map to the mono now.
 - **Coordinates** in `ShardGrid` / `StarField` / `projects.js` are in the
