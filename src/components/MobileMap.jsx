@@ -15,7 +15,7 @@ import { useMobileLines } from '../hooks/useMobileLines'
 function MobileLines({ refs, containerRef }) {
   const { through, arc, triCM, triMW, triWC, size } = useMobileLines(refs, containerRef)
   if (!size.w || !size.h) return null
-  const line = (d) => d && <path d={d} stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" opacity="0.85" />
+  const line = (d) => d && <path d={d} style={{ stroke: 'rgb(var(--line))' }} strokeWidth="1.5" strokeLinecap="round" opacity="0.85" />
   return (
     <svg
       className="pointer-events-none absolute inset-0 z-[5] h-full w-full"

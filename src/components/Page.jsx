@@ -84,7 +84,8 @@ export default function Page({ view, onClose }) {
           <ArrowIcon deg={180} style={{ width: '0.7em', height: '0.7em' }} />
           map
         </button>
-        <span className="font-body text-[11px] uppercase tracking-[0.3em] text-ink/70">
+        {/* right margin leaves room for the fixed day/night toggle */}
+        <span className="mr-16 font-body text-[11px] uppercase tracking-[0.3em] text-ink/70 md:mr-20">
           {section ? section.title : 'works'}
         </span>
       </div>

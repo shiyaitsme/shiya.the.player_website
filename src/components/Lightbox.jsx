@@ -35,7 +35,7 @@ export default function Lightbox({ works, index, onClose, onNavigate }) {
       transition={{ duration: 0.4, ease: EASE }}
     >
       <div
-        className="fixed inset-0 bg-[#060606]/92 backdrop-blur-md"
+        className="fixed inset-0 bg-night/92 backdrop-blur-md"
         onClick={onClose}
         aria-hidden
       />

@@ -34,7 +34,7 @@ const NavPlate = forwardRef(function NavPlate({ numeral, rot = 0, variant = 0 },
         style={{ aspectRatio: '6 / 7' }}
       >
         <div
-          className="absolute bg-white opacity-90"
+          className="plate-ghost absolute bg-white opacity-90"
           style={{
             left: `${g.l}%`,
             top: `${g.t}%`,
@@ -47,7 +47,7 @@ const NavPlate = forwardRef(function NavPlate({ numeral, rot = 0, variant = 0 },
         <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-25" aria-hidden="true">
           <rect width="100%" height="100%" filter="url(#grain)" />
         </svg>
-        <div className="absolute inset-[7px] border border-white/85" />
+        <div className="frame-rule absolute inset-[7px] border border-white/85" />
         <div className="absolute inset-[11px] border border-white/35" />
         <span className="absolute left-[18px] top-[12px] font-script text-[34px] leading-none text-white">
           {numeral}

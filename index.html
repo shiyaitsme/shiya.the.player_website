@@ -16,8 +16,23 @@
       href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Nanum+Myeongjo:wght@400;700&family=Nanum+Brush+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
+    <style>
+      /* pre-paint ground, before the CSS bundle loads */
+      body { background: #060606; }
+      [data-theme='day'] body { background: #ffffff; }
+    </style>
+    <script>
+      // set the theme before first paint (see ThemeToggle.jsx)
+      ;(function () {
+        var q = new URLSearchParams(location.search).get('theme'), t = null
+        if (q === 'day' || q === 'night') t = q
+        else { try { t = localStorage.getItem('theme') } catch (e) {} }
+        if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'day' : 'night'
+        if (t === 'day') document.documentElement.dataset.theme = 'day'
+      })()
+    </script>
   </head>
-  <body style="background:#060606">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

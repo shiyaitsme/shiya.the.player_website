@@ -34,7 +34,7 @@ export default function ScrollGallery() {
   const reduceMotion = useReducedMotion()
 
   return (
-    <section ref={trackRef} className="relative z-20 h-[300vh] w-full">
+    <section ref={trackRef} className="gallery-band relative z-20 h-[300vh] w-full">
       <div className="sticky top-0 h-dvh w-full overflow-hidden">
         <div className="relative z-10 h-full w-full">
           {reduceMotion ? (

@@ -133,13 +133,28 @@ The Figma lines were lime (`#b6ff00`); the committed `lines.svg` is recolored
 white, so recolor again after regenerating.
 ---
 ## Design system
-- **Type** (Google Fonts, loaded in `index.html`): `Pinyon Script`
-  (`font-script`: titles, nav words) · `Cormorant Garamond` (`font-body` /
-  `font-serif` / `font-display`). Hangul falls back to Nanum Myeongjo in body
-  text and Nanum Brush Script in script titles.
-- **Palette:** black ground, `ink` `#f4f3ff` text, white hairlines. The only
-  accent is pale green `#c9ffbf`, used on the selected filter chip and
-  `.link-pill` hover. Tokens in `tailwind.config.js`.
+Two themes share one layout. Colours are CSS variables in `src/index.css`
+(`:root` = night, `[data-theme='day']` = day); Tailwind's `ink`, `night` and
+`white` read them, so `text-ink`, `bg-night`, `border-white/50` all flip.
+- **Night (default "Afterglow"):** black ground, film grain, rings, double
+  hairline frame with scrolled corners. Type: `Pinyon Script` (`font-script`:
+  titles, nav words) · `Cormorant Garamond` (`font-body` / `font-serif` /
+  `font-display`); Hangul falls back to Nanum Myeongjo / Nanum Brush Script.
+- **Day (functional):** after her "Mindless Consumption, October 2025"
+  reference. White ground, black `IBM Plex Mono` for everything, titles in
+  green `rgb(95 125 0)`, highlighter `rgb(214 231 48)` on the selected chip and
+  link pills, blue `rgb(81 114 190)` for frame rules, image frames, the
+  timeline and keywords. No grain, rings or corner flourishes. The home photo
+  flight keeps a black band.
+- **Switching:** `ThemeToggle.jsx`, fixed top-right. An inline script in
+  `index.html` sets `data-theme` before paint: saved choice (localStorage
+  `theme`) wins, otherwise the system light/dark setting, followed live until
+  the visitor picks one. `?theme=day|night` overrides for testing/screenshots.
+- **Keywords:** wrap a phrase in `==…==` in any work's copy (body, deep-dive
+  text, lists, timeline). `RichText.jsx` renders it blue by day, full-bright
+  ink at night.
+- **Accent rule:** pale green `#c9ffbf` (night) / highlighter (day) only on
+  the selected filter chip and `.link-pill`; she rejected a full green recolor.
 - **Coordinates** in `ShardGrid` / `StarField` / `projects.js` are in the
   **1440×900 Figma space**; the `.stage` scales them to the viewport.
 - Honors `prefers-reduced-motion`.

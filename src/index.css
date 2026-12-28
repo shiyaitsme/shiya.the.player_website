@@ -352,3 +352,24 @@ body {
 [data-theme='day'] .theme-key {
   color: rgb(var(--blue));
 }
+
+/* ---- day theme: home map, gallery, lightbox ---- */
+/* white-on-black art (logo, lines.svg) is inverted at night; show it as drawn */
+[data-theme='day'] img.invert {
+  filter: none;
+}
+[data-theme='day'] img[src$='lines.svg'] {
+  filter: invert(1);
+}
+/* nav plates become white cards with a blue rule and a soft black ghost */
+[data-theme='day'] .plate-ground {
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(var(--blue));
+}
+[data-theme='day'] .plate-ghost {
+  opacity: 0.75;
+}
+/* the photo flight keeps a black band, so its white title and scrims still read */
+[data-theme='day'] .gallery-band {
+  background: #000;
+}

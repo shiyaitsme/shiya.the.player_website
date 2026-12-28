@@ -50,7 +50,7 @@ export default function MapLines() {
         <path
           key={i}
           d={d}
-          stroke="#ffffff"
+          style={{ stroke: 'rgb(var(--line))' }}
           strokeWidth="2"
           strokeLinecap="round"
           opacity="0.95"

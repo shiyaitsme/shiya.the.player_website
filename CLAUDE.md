@@ -4,6 +4,17 @@ Context for Claude Code (or any agent) working in this repo. Read `README.md`
 first for the product/architecture; this file is the operational cheat-sheet.
 
 ## Start here (2026-10-17)
+- **Day / night themes (2026-12-29)**: she asked for a light mode. A warm
+  "old paper" version (from the v2 PDF) was rejected as too literary
+  ("太文艺"); the shipped day theme follows her reference image
+  `~/Downloads/October, 2025.jpeg` (white, black mono, highlighter, blue
+  outlines; she said she likes its functional, 机能感 feel). From five title
+  options she picked green mono titles, and asked for blue keywords in body
+  copy (`==…==`, see README). How it works: README "Design system". When
+  adding colours, use the theme variables (`rgb(var(--line))`, `bg-night`,
+  `text-white` = contrast colour) rather than hex, or day mode breaks. Hex
+  that must stay fixed: photo scrims, the play triangle, the gallery title.
+  The 3D world archive stays dark in both themes.
 - **Aurora added as work 00 (2026-12-29)**: her main grad-portfolio piece
   (Notion 026), `src/data/works/00-aurora.js`, `category: 'realtime-generative'`,
   every other work renumbered +1. Its deep-dive uses new `caseStudy.body` block
