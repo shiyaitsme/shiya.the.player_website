@@ -62,7 +62,7 @@ export default function ProjectModal({ project, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label={`${project.title} case study`}
-        className="relative w-full max-w-3xl overflow-hidden border border-white/85 bg-[#090909]"
+        className="relative w-full max-w-3xl overflow-hidden lg:max-w-5xl border border-white/85 bg-[#090909]"
         initial={{ opacity: 0, scale: 0.965, y: 26 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.985, y: 16 }}
@@ -81,7 +81,7 @@ export default function ProjectModal({ project, onClose }) {
           <span className="text-lg leading-none">×</span>
         </button>
 
-        <div className="no-scrollbar relative max-h-[82vh] overflow-y-auto px-6 py-8 md:px-10 md:py-10">
+        <div className="no-scrollbar relative max-h-[82vh] overflow-y-auto px-6 py-8 md:px-10 md:py-10 lg:max-h-[86vh] lg:px-14">
           {/* [Header] title + research goal */}
           <header>
             <span className="font-body text-[11px] uppercase tracking-[0.4em] text-ink/55">
@@ -127,7 +127,7 @@ export default function ProjectModal({ project, onClose }) {
                   section with its own inline screenshot, or {images: [a, b]}
                   for a standalone side-by-side pair with no text of its own. */}
               {cs.body?.length > 0 && (
-                <div className="mt-6 flex flex-col gap-5 font-body font-light text-[15px] leading-relaxed text-ink/80 md:text-[17px]">
+                <div className="mt-6 flex flex-col gap-5 font-body font-light text-[15px] leading-relaxed text-ink/80 md:text-[17px] [&_blockquote]:max-w-[46rem] [&_p]:max-w-[46rem] [&_ul]:max-w-[46rem]">
                   {cs.body.map((para, i) => {
                     if (typeof para === 'string') return <p key={i}>{para}</p>
                     if (para.quote || para.list || para.timeline || para.architecture) {
