@@ -166,8 +166,8 @@ export default {
           },
         ],
       },
-      { images: ['/assets/works/works_deep-dive_aurora_walk.jpg', '/assets/works/works_deep-dive_aurora_station.jpg', '/assets/works/works_deep-dive_aurora_station-cities.jpg', '/assets/works/works_deep-dive_aurora_moon.jpg'] },
-      'Walk, station (curtains along the limb, then the cities beneath them), moon. ==All four witnesses are now built==: ground, plane, station, Moon. Every frame is rendered live in the browser.',
+      { images: ['/assets/works/works_deep-dive_aurora_walk.jpg', '/assets/works/works_deep-dive_aurora_plane.jpg', '/assets/works/works_deep-dive_aurora_station.jpg', '/assets/works/works_deep-dive_aurora_moon.jpg'] },
+      'Walk, plane, station, moon. ==All four witnesses are now built==: the ground, a plane window above the clouds, a spacecraft window above the aurora, and the Moon. Every frame is rendered live in the browser.',
       {
         heading: 'thinking',
         list: [

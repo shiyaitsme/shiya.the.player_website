@@ -9,8 +9,8 @@ first for the product/architecture; this file is the operational cheat-sheet.
   and v10 (five views: plane window + NACA wing, wide matte station window,
   volumetric Moon crown, split-zone drag). Plane link added. Deep-dive images
   are her own Film exports from `~/Downloads/aurora/films/` (walk reflection,
-  station limb, station cities); the moon shot is still the older headless
-  capture. Headless Chrome hangs on the v10 pages, so ask her for Film
+  plane window, station `station-aurora-20261229-033838.png`, which she calls
+  the spacecraft view); the moon shot is still the older headless capture. Headless Chrome hangs on the v10 pages, so ask her for Film
   exports instead of capturing them. The Notion 026 page was not updated.
 - **Keyword highlight (2026-12-29)**: keywords were blue text; she asked for
   a half-height highlight under them. Of six options she picked black text
