@@ -16,6 +16,12 @@ export default {
     'Twelve psychedelic half-cut passionfruits, first drawn in Midjourney, become particles on a 4×3 grid in TouchDesigner and GLSL. Neighbours fuse diffusely, one giving the rind and the other the pulp, each keeping its seeds. ==Heat on the surface, an undercurrent beneath==: everything drifts, nothing ever fully stops.',
     'Each 120-second cycle starts from the grid, but the fruits remember: seats and colours carry over and blend across cycles, and only after an 8-minute super-cycle ==do they all come home to the very first frame==.',
   ],
+  links: [
+    {
+      label: 'watch on instagram',
+      href: 'https://www.instagram.com/reel/DhmDczJTEE4/',
+    },
+  ],
   caseStudy: {
     goal: 'Make ardour and suffering ==move as one body==: twelve fruits that stay themselves while they keep running into each other, so heat and undercurrent are never separated.',
     tools: [
