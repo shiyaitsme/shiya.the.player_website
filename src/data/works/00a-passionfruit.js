@@ -1,6 +1,6 @@
 // (passion)fruit — TouchDesigner particle piece (Notion PROJECT ARCHIVE 027).
 // Concept text mirrors Notion 027; update Notion first, then here.
-// "00b-" keeps it right after aurora ("00-" sorts before "00b").
+// "00a-": newest work goes first (filenames sort; aurora is 00b-).
 export default {
   id: 'passionfruit',
   title: '(passion)fruit',

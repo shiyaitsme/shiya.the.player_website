@@ -50,7 +50,7 @@ first for the product/architecture; this file is the operational cheat-sheet.
   that must stay fixed: photo scrims, the play triangle.
   The 3D world archive stays dark in both themes.
 - **Aurora added as work 00 (2026-12-29)**: her main grad-portfolio piece
-  (Notion 026), `src/data/works/00-aurora.js`, `category: 'realtime-generative'`,
+  (Notion 026), `src/data/works/00b-aurora.js`, `category: 'realtime-generative'`,
   every other work renumbered +1. Its deep-dive uses new `caseStudy.body` block
   types in `ProjectModal.jsx` (`quote`, `list`, `architecture` as HTML chips,
   `timeline`). Content sources: versions from poketto
