@@ -69,24 +69,24 @@ export default {
           {
             v: 'v4',
             date: '2026-12-31',
-            title: 'Chewing gum',
+            title: 'Merging without losing body',
             chose: 'Fixed a bug where the merge axis collapsed to zero, and limited blur to the moment of merging.',
-            dropped: 'Averaging the two colours. ==She said it looked like chewing gum dried on the pavement==: transparent and dead.',
+            dropped: 'Averaging the two colours. The merged area ==lost density and turned flat and translucent==, with no material left in it.',
           },
           {
             v: 'v5',
             date: '2026-12-31',
             title: 'Rind and pulp',
             chose: 'Layer hybrids: one parent’s rind, the other’s pulp, both sets of seeds.',
-            dropped: 'Interleaved petals and sectors. Too bright, too white, and ==she said they looked like viruses==.',
+            dropped: 'Interleaved petals and sectors. The overlaps washed out to white, and the repeated radial pattern ==read as biological, even unsettling, instead of as fruit==.',
           },
           {
             v: 'v6–v8',
             date: '2026-12-31',
             title: 'Everyone moves',
             chose: 'Her rule: not only the merging pairs, ==everyone moves and changes places==. Carousels, a slow current, wander and a soft push. Then calmed down: one carousel turn at a time, slower, a gentler current.',
-            dropped: 'Pairwise orbit swaps; a busy version with two turns at once, which ==turned into noise==.',
-            learned: 'More motion is not more life. It has to stay readable as a grid.',
+            dropped: 'Pairwise orbit swaps; a busy version with two turns at once, which ==lost the grid as a readable structure==.',
+            learned: 'More motion does not mean more life. The motion has to stay readable against the grid.',
           },
           {
             v: 'v9',
@@ -99,7 +99,7 @@ export default {
             date: '2026-12-31',
             title: 'Genes do not reset',
             chose: 'Her critique: a cycle that resets is a loop, not a life. Seats now persist across cycles, colours drift through a feedback “gene” buffer, and ==every fruit starts and stops on its own offset== so the grid never moves like one machine.',
-            dropped: 'A reverse carousel to undo the turn. ==It looked like an undo button.==',
+            dropped: 'A reverse carousel turn that took the fruits back. ==It read as a rewind==, which broke the sense of time moving forward.',
           },
           {
             v: 'v11',
@@ -111,7 +111,7 @@ export default {
       },
       {
         heading: 'who did what',
-        text: 'The concept, the title, the twelve fruits and the references are hers. So are the rules that shaped the motion: no n-to-one, everyone moves, start from the grid, ==genes do not reset==, per-fruit offsets, no reverse turn, and the super-cycle. Most iterations above began with one of her critiques (chewing gum, viruses). The shaders and schedule were written with an AI coding assistant, ==tuned against her eye, frame by frame==.',
+        text: 'The concept, the title, the twelve fruits and the references are hers. So are the rules that shaped the motion: no n-to-one, everyone moves, start from the grid, ==genes do not reset==, per-fruit offsets, no reverse turn, and the super-cycle. Most iterations above began with her critique of the previous version. The shaders and schedule were written with an AI coding assistant, ==tuned against her eye, frame by frame==.',
       },
       {
         heading: 'thinking',
