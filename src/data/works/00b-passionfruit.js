@@ -85,7 +85,7 @@ export default {
             date: '2026-12-31',
             title: 'Everyone moves',
             chose: 'Her rule: not only the merging pairs, ==everyone moves and changes places==. Carousels, a slow current, wander and a soft push. Then calmed down: one carousel turn at a time, slower, a gentler current.',
-            dropped: 'Pairwise orbit swaps; a busy version with two turns at once. ==“Too chaotic, I was being ironic.”==',
+            dropped: 'Pairwise orbit swaps; a busy version with two turns at once, which ==turned into noise==.',
             learned: 'More motion is not more life. It has to stay readable as a grid.',
           },
           {
@@ -111,7 +111,7 @@ export default {
       },
       {
         heading: 'who did what',
-        text: 'The concept, the title, the twelve fruits and the references are hers. So are the rules that shaped the motion: no n-to-one, everyone moves, start from the grid, ==genes do not reset==, per-fruit offsets, no reverse turn, and the super-cycle. Most iterations above began with one of her critiques (chewing gum, viruses, too chaotic). The shaders and schedule were written with an AI coding assistant, ==tuned against her eye, frame by frame==.',
+        text: 'The concept, the title, the twelve fruits and the references are hers. So are the rules that shaped the motion: no n-to-one, everyone moves, start from the grid, ==genes do not reset==, per-fruit offsets, no reverse turn, and the super-cycle. Most iterations above began with one of her critiques (chewing gum, viruses). The shaders and schedule were written with an AI coding assistant, ==tuned against her eye, frame by frame==.',
       },
       {
         heading: 'thinking',
