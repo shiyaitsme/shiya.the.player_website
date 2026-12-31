@@ -13,5 +13,125 @@ export default {
     'Twelve psychedelic half-cut passionfruits, first drawn in Midjourney, become particles on a 4×3 grid in TouchDesigner and GLSL. Neighbours fuse diffusely, one giving the rind and the other the pulp, each keeping its seeds. ==Heat on the surface, an undercurrent beneath==: everything drifts, nothing ever fully stops.',
     'Each 120-second cycle starts from the grid, but the fruits remember: seats and colours carry over and blend across cycles, and only after an 8-minute super-cycle ==do they all come home to the very first frame==.',
   ],
-  links: [],
+  caseStudy: {
+    goal: 'Make ardour and suffering ==move as one body==: twelve fruits that stay themselves while they keep running into each other, so heat and undercurrent are never separated.',
+    tools: [
+      'Midjourney (the twelve source fruits)',
+      'TouchDesigner (GLSL Multi TOPs, Feedback TOP, Script TOP, instancing)',
+      'GLSL (particle simulation, colour, sprites, post)',
+      'Python (the schedule: cycles, carousels, super-cycle)',
+    ],
+    body: [
+      {
+        heading: 'concept',
+        text: 'The title keeps the brackets because the word splits in two. ==Passion began as passio, suffering==, and only later became ardour; the fruit carries the same name. Chasing the North Star, the flutter in the heart and the tiredness in the body are both real. The piece wants that double feeling as motion: ==heat and undercurrent at once, changing, flowing, blending, diffusing==.',
+      },
+      {
+        heading: 'inspiration',
+        list: [
+          'Drake, Passionfruit (2017).',
+          'The cover of PRISM OF no. 40, After Yang: glowing butterflies in a grid on black, edges out of focus, colours bleeding into each other, film grain. ==A grid of separate things that still seem to breathe together.==',
+        ],
+      },
+      {
+        heading: 'how it works',
+        list: [
+          'Each fruit is sampled into particles from its Midjourney image, and every particle keeps a home position inside its fruit.',
+          'A Script TOP holds the state of all twelve fruits (position, partner, approach, last position) and is read by every shader, so ==particles travel with their fruit== instead of being pushed around by a field.',
+          'When two neighbours merge, they hybridise by layers: ==one gives the rind, the other the pulp, both keep their seeds==. They never collapse into one.',
+          'Motion has four parts: 2×2 carousels that turn a quarter, a slow global current, an idle wander, and a soft push that keeps non-partners apart. Nobody is ever fully still.',
+          'A feedback loop stores each fruit’s colour “genes”. Partners slowly absorb each other’s colour and slowly drift home.',
+          'Time: a 120-second cycle that always starts on the 4×3 grid, with two carousels per cycle. Every fruit starts and stops on its own 0–2 s offset. Four cycles make an 8-minute super-cycle: each carousel turns a quarter per cycle, so after four quarters ==every seat and every colour is home, and the last frame is the first==.',
+        ],
+      },
+      {
+        heading: 'iterations',
+        timeline: [
+          {
+            v: 'v1',
+            date: '2026-12-31',
+            title: 'Twelve fruits on a grid',
+            chose: 'The Midjourney images laid out 4×3 in TouchDesigner as the baseline.',
+          },
+          {
+            v: 'v2',
+            date: '2026-12-31',
+            title: 'Polar warp and SDF fusion',
+            chose: 'Fruits as shapes that could melt into each other.',
+            dropped: 'Both. ==They read as twelve separate objects==, never as one living surface.',
+          },
+          {
+            v: 'v3',
+            date: '2026-12-31',
+            title: 'Particles',
+            chose: 'Every fruit becomes particles; three merge slots move through the grid. The rule from here on: ==neighbours fuse, but never n into one==; not jelly, not blown sand.',
+          },
+          {
+            v: 'v4',
+            date: '2026-12-31',
+            title: 'Chewing gum',
+            chose: 'Fixed a bug where the merge axis collapsed to zero, and limited blur to the moment of merging.',
+            dropped: 'Averaging the two colours. ==She said it looked like chewing gum dried on the pavement==: transparent and dead.',
+          },
+          {
+            v: 'v5',
+            date: '2026-12-31',
+            title: 'Rind and pulp',
+            chose: 'Layer hybrids: one parent’s rind, the other’s pulp, both sets of seeds.',
+            dropped: 'Interleaved petals and sectors. Too bright, too white, and ==she said they looked like viruses==.',
+          },
+          {
+            v: 'v6–v8',
+            date: '2026-12-31',
+            title: 'Everyone moves',
+            chose: 'Her rule: not only the merging pairs, ==everyone moves and changes places==. Carousels, a slow current, wander and a soft push. Then calmed down: one carousel turn at a time, slower, a gentler current.',
+            dropped: 'Pairwise orbit swaps; a busy version with two turns at once. ==“Too chaotic, I was being ironic.”==',
+            learned: 'More motion is not more life. It has to stay readable as a grid.',
+          },
+          {
+            v: 'v9',
+            date: '2026-12-31',
+            title: 'Cycles',
+            chose: 'A 120-second cycle that always starts on the standard grid.',
+          },
+          {
+            v: 'v10',
+            date: '2026-12-31',
+            title: 'Genes do not reset',
+            chose: 'Her critique: a cycle that resets is a loop, not a life. Seats now persist across cycles, colours drift through a feedback “gene” buffer, and ==every fruit starts and stops on its own offset== so the grid never moves like one machine.',
+            dropped: 'A reverse carousel to undo the turn. ==It looked like an undo button.==',
+          },
+          {
+            v: 'v11',
+            date: '2026-12-31',
+            title: 'The last frame is the first',
+            chose: 'She chose a super-cycle over a hard reset: four cycles, four quarter turns, colours guided home in the last one. ==After eight minutes the piece returns to its very first frame== without ever stopping.',
+          },
+        ],
+      },
+      {
+        heading: 'who did what',
+        text: 'The concept, the title, the twelve fruits and the references are hers. So are the rules that shaped the motion: no n-to-one, everyone moves, start from the grid, ==genes do not reset==, per-fruit offsets, no reverse turn, and the super-cycle. Most iterations above began with one of her critiques (chewing gum, viruses, too chaotic). The shaders and schedule were written with an AI coding assistant, ==tuned against her eye, frame by frame==.',
+      },
+      {
+        heading: 'thinking',
+        list: [
+          'Passio. The same word holds the pain and the ardour, so the piece never lets them separate: ==every merge is a meeting and a loss of shape at once==.',
+          'Change that remembers. A loop that resets is a screensaver. Letting seats and colours carry over makes each cycle a little different, ==like a life that returns to the same places but not as the same person==.',
+          'Returning without stopping. The super-cycle comes home to the first frame through motion, not a cut.',
+        ],
+      },
+      {
+        heading: 'limits',
+        list: [
+          'It runs only inside TouchDesigner for now; there is no live web version yet.',
+          'It renders at 1280×720. Larger screens or projection would need a higher-resolution pass.',
+          'It does not respond to anyone. Heat and undercurrent are watched, not felt.',
+          'No sound yet, although the piece began from a song.',
+          'The fruits come from Midjourney; the shapes are generated, not drawn or photographed.',
+        ],
+      },
+      { heading: 'next', text: 'A web version in GLSL, sound tied to the merges, and maybe a viewer’s presence as the current that pushes the fruits together.' },
+    ],
+  },
 }
