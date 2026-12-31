@@ -27,13 +27,13 @@ export default {
     body: [
       {
         heading: 'concept',
-        text: 'The title keeps the brackets because the word splits in two. ==Passion began as passio, suffering==, and only later became ardour; the fruit carries the same name. Chasing the North Star, the flutter in the heart and the tiredness in the body are both real. The piece wants that double feeling as motion: ==heat and undercurrent at once, changing, flowing, blending, diffusing==.',
+        text: 'The title keeps the brackets because the word splits in two. ==Passion began as passio, suffering==, and only later became ardour; the fruit carries the same name. The merging went through many versions: some fusions sagged like gum on a pavement, some bounced like a child’s rubber ball, some tangled into something exactly like a virus. ==Who is to say passion is not a virus inside the body?== Chasing the North Star, the flutter in the heart and the tiredness in the body are both real; climbing Kilimanjaro, the changing plants and the heavy pack are both real. The piece wants that double feeling as motion: ==heat and undercurrent at once, changing, flowing, blending, diffusing==. Ideals are like that, and so is life.',
       },
       {
         heading: 'inspiration',
         list: [
           'Drake, Passionfruit (2017).',
-          'The cover of PRISM OF no. 40, After Yang: glowing butterflies in a grid on black, edges out of focus, colours bleeding into each other, film grain. ==A grid of separate things that still seem to breathe together.==',
+          'The covers of PRISM OF no. 40, After Yang (memory and data editions): glowing butterflies in a grid on black, edges out of focus, colours bleeding into each other, film grain. ==A grid of separate things that still seem to breathe together.==',
         ],
       },
       {
